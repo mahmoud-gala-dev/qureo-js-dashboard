@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جافاسكريبت للمبتدئين: 22 فصل تفاعلي (Qureo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f1a;--bg2:#101728;--card:#141d33;--card2:#1a2440;--line:#263356;--txt:#e8ecf8;--mut:#9aa7c7;--acc:#7c5cff;--acc2:#22d3ee;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;--code:#0a0e18}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;line-height:1.85;overflow-x:hidden}
+h1,h2,h3,.num,button{font-family:'Cairo','Tajawal',sans-serif}
+.mono,pre,code,textarea.code,input.in,.vbox,.cell,.ctr,.branch{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;font-family:'JetBrains Mono',Consolas,monospace;direction:ltr;text-align:left}
+#bar{position:fixed;top:0;right:0;left:0;height:5px;background:#0003;z-index:50}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s}
+.hero{position:relative;padding:76px 20px 54px;text-align:center;overflow:hidden;background:radial-gradient(900px 420px at 50% -80px,rgba(124,92,255,.4),transparent 70%),radial-gradient(700px 350px at 85% 0,rgba(34,211,238,.2),transparent 70%),var(--bg)}
+.hero .badge{display:inline-block;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;font-weight:700;padding:6px 18px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(28px,6vw,50px);font-weight:900;background:linear-gradient(90deg,#fff,#b9a8ff,#7be3f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:720px;margin:12px auto 0;font-size:17px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 20px;min-width:110px}
+.stat b{display:block;font-size:24px;color:var(--acc2);font-family:Cairo}
+.stat span{font-size:13px;color:var(--mut)}
+.float{position:absolute;font-family:'JetBrains Mono',monospace;color:#7c5cff55;font-size:22px;animation:fl 9s linear infinite;pointer-events:none;direction:ltr}
+@keyframes fl{0%{transform:translateY(40px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-320px) rotate(25deg);opacity:0}}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 16px 70px}
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:36px}
+.toc h2{font-size:18px;color:var(--acc2);margin-bottom:12px}
+.toc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.toc a{display:flex;align-items:center;gap:8px;color:var(--mut);text-decoration:none;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid transparent;transition:.2s}
+.toc a:hover{background:var(--card);color:#fff;border-color:var(--line);transform:translateY(-2px)}
+.toc a .n{background:var(--card2);color:var(--acc2);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.toc a.done .n{background:var(--good);color:#04281c}
+.toc a.new .n{outline:2px solid var(--warn)}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:34px;opacity:0;transform:translateY(24px);transition:.7s}
+.lesson.vis{opacity:1;transform:none}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.head .num{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;flex:none}
+.head h2{font-size:24px;font-weight:800}
+.tag{font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--acc2)}
+.tag.review{color:var(--warn)}.tag.newt{color:#04281c;background:var(--warn);border:0;font-weight:700}
+.exp{font-size:17.5px;margin-bottom:12px}
+.exp b{color:var(--acc2)}
+.pts{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.pts li{background:var(--bg2);border-right:4px solid var(--acc);border-radius:10px;padding:7px 12px;font-size:15.5px}
+.sec{margin-top:20px}
+.sec>h3{font-size:17px;margin-bottom:8px;color:#fff;display:flex;align-items:center;gap:8px}
+.sec>h3 small{color:var(--mut);font-weight:400;font-size:13px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+button.btn{background:linear-gradient(90deg,var(--acc),#5b8bff);color:#fff;border:0;border-radius:12px;padding:8px 18px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+button.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,92,255,.4)}
+button.btn.alt{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+button.btn.go{background:linear-gradient(90deg,#10b981,#22d3ee);color:#03221a}
+pre.cb{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:14.5px;line-height:1.7;white-space:pre}
+.kw{color:#c084fc}.str{color:#86efac}.numc{color:#fbbf24}.cm{color:#6b7a9c;font-style:italic}.tg{color:#7dd3fc}.at{color:#fda4af}.pr{color:#93c5fd}
+.sol-label{font-weight:700;margin:12px 0 6px;color:var(--acc2);font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.sol-label button{font-size:13px;padding:4px 12px}
+/* annotated */
+.ann{display:flex;flex-direction:column;gap:4px}
+.ann .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:stretch;border-radius:10px;padding:4px;transition:.3s;border:1px solid transparent}
+.ann .row .c{background:var(--code);border-radius:8px;padding:6px 10px;font-size:14px;white-space:pre;overflow-x:auto;min-height:34px}
+.ann .row .t{padding:6px 10px;font-size:15px;color:var(--mut);display:flex;align-items:center}
+.ann .row.on{background:#7c5cff22;border-color:var(--acc);transform:scale(1.01)}
+.ann .row.on .t{color:#fff}
+.ann .row{cursor:pointer}
+@media(max-width:640px){.ann .row{grid-template-columns:1fr}}
+/* terminal */
+.term{background:#05070d;border:1px solid var(--line);border-radius:12px;min-height:120px;padding:10px 14px;font-size:14.5px;color:#a7f3d0;direction:ltr;text-align:left}
+.term div.l{animation:pop .35s}
+.term .cur{display:inline-block;width:8px;height:15px;background:#a7f3d0;animation:bl 1s steps(2) infinite;vertical-align:middle}
+@keyframes bl{50%{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}}
+/* anim bits */
+.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vbox{width:120px;height:90px;border:3px solid var(--acc2);border-radius:14px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;background:#22d3ee12;position:relative;font-family:'JetBrains Mono',monospace}
+.vbox.pop{animation:vp .5s}
+@keyframes vp{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.vlab{position:absolute;top:-14px;right:10px;background:var(--bg2);padding:0 8px;font-size:13px;color:var(--acc2);font-family:'JetBrains Mono',monospace}
+.step{padding:7px 12px;background:var(--code);border:1px solid var(--line);border-radius:10px;font-size:14px;opacity:.35;transition:.3s}
+.step.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 2px #7c5cff55}
+input[type=range]{accent-color:var(--acc);width:200px;max-width:100%}
+.branch{padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:var(--code);transition:.35s;font-size:14.5px}
+.branch.win{border-color:var(--good);background:#34d39922;transform:scale(1.03)}
+.branch.skip{opacity:.4;text-decoration:line-through}
+.branch.fail{opacity:.55}
+.badge2{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--card2);margin-inline-start:8px}
+.lamp{width:70px;height:70px;border-radius:50%;background:#333;border:3px solid #555;transition:.3s;display:grid;place-items:center;font-size:30px}
+.lamp.on{background:radial-gradient(circle,#fde68a,#f59e0b);box-shadow:0 0 40px #f59e0b;border-color:#fde68a}
+.sw{width:64px;height:34px;border-radius:999px;background:#444;position:relative;cursor:pointer;transition:.3s;border:0}
+.sw::after{content:"";position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.3s}
+.sw.on{background:var(--good)}.sw.on::after{right:34px}
+.cell{width:62px;height:62px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;font-size:19px;font-weight:700;background:var(--code);position:relative;cursor:pointer;transition:.25s;font-family:'JetBrains Mono',monospace}
+.cell i{position:absolute;bottom:-22px;font-size:12px;color:var(--acc2);font-style:normal}
+.cell.on{border-color:var(--acc2);background:#22d3ee22;transform:translateY(-6px)}
+.item{display:inline-block;background:var(--card2);border:1px solid var(--acc);border-radius:10px;padding:4px 12px;margin:3px;animation:pop .4s;font-size:14px;direction:ltr}
+.item.sp{border-color:var(--warn);background:#fbbf2422}
+.ctr{font-size:28px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--acc2);min-width:90px}
+.mach{width:150px;height:110px;border-radius:18px;background:linear-gradient(135deg,var(--acc),#5b8bff);display:grid;place-items:center;font-weight:800;position:relative;box-shadow:0 0 30px #7c5cff55;text-align:center;padding:6px;font-size:15px}
+.mach.work{animation:shake .15s 6}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ball{min-width:56px;height:56px;border-radius:50%;background:var(--acc2);color:#04212a;display:grid;place-items:center;font-weight:900;padding:0 8px;font-family:'JetBrains Mono',monospace;transition:transform .7s,opacity .5s}
+input.in,select.in{background:var(--code);color:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:15px;width:120px;font-family:'JetBrains Mono',monospace}
+.nest{border:3px solid var(--line);border-radius:16px;padding:14px;transition:.4s;position:relative}
+.nest.lit{border-color:var(--good);background:#34d39914}
+.nest .lbl{position:absolute;top:-13px;right:14px;background:var(--bg2);padding:0 8px;font-size:13px;color:var(--mut);direction:ltr;font-family:'JetBrains Mono',monospace}
+.printed{display:inline-block;background:var(--good);color:#04281c;border-radius:8px;padding:2px 10px;font-weight:700;margin:4px 0;animation:pop .4s;direction:ltr}
+.err{color:var(--bad);font-weight:700}
+/* sandbox */
+textarea.code{width:100%;min-height:150px;background:var(--code);color:#e8ecf8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;resize:vertical;tab-size:2}
+.outbox{background:#05070d;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:60px;margin-top:8px;color:#a7f3d0;font-size:14.5px;white-space:pre-wrap;direction:ltr;text-align:left}
+iframe.pv{width:100%;height:220px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
+/* quiz */
+.q .opt{display:block;width:100%;text-align:right;background:var(--code);color:var(--txt);border:2px solid var(--line);border-radius:12px;padding:9px 14px;margin:6px 0;font-size:15.5px;cursor:pointer;transition:.2s;font-family:'Tajawal',sans-serif}
+.q .opt.mono{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left}
+.q .opt:hover{border-color:var(--acc)}
+.q .opt.right{border-color:var(--good);background:#34d39922}
+.q .opt.wrong{border-color:var(--bad);background:#fb718522;animation:shake .15s 4}
+.why{margin-top:8px;padding:9px 12px;border-radius:10px;background:#34d39918;border:1px dashed var(--good);display:none}
+.fin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--good)}
+.top-btn{position:fixed;bottom:20px;left:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.top-btn.show{opacity:1;pointer-events:auto}
+footer{text-align:center;color:var(--mut);padding:30px 16px;border-top:1px solid var(--line);font-size:14px}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:60;animation:cf 1.8s ease-in forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<header class="hero" id="top">
+  <span class="badge">Qureo • كورس جافاسكريبت</span>
+  <h1>جافاسكريبت من الصفر: 22 فصل تفاعلي</h1>
+  <p>كل فصل فيه شرح بالبلدي، حركة بتوريك الفكرة، كود متشرح سطر سطر، وصندوق تجرّب فيه بإيدك. مفيش حاجة تتحفظ، جرّب واضغط واتعلم.</p>
+  <div class="stats">
+    <div class="stat"><b>22</b><span>فصل</span></div>
+    <div class="stat"><b>22</b><span>رسمة متحركة</span></div>
+    <div class="stat"><b>70+</b><span>مثال تجرّبه</span></div>
+    <div class="stat"><b id="doneCnt">0</b><span>فصل خلّصته</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="toc"><h2>📑 الفهرس: دوس على أي فصل</h2><div class="grid" id="toc"></div></nav>
+  <div id="lessons"></div>
+</div>
+<button class="top-btn" id="topBtn" onclick="scrollTo({top:0})">↑</button>
+<footer>اتعملت بحب عشان تتعلم برمجة وانت مبسوط • كل حلول الفصول 1 لـ 22 اتجرّبت على موقع Qureo • ديسمبر 2026</footer>
+
+<script>
+const OLD = [{"n":1,"name":"مقدمة","tag":"جافاسكريبت","exp":"أول درس بيعلّمك أهم حاجة: إزاي تخلي الكمبيوتر يطبعلك كلام. بنستخدم أمر اسمه <b>console.log<\/b> والكلام اللي عايزه يظهر بيتحط جوا القوسين بين علامتي تنصيص. وكمان اتعلمنا التعليق: أي سطر يبدأ بـ <b>//<\/b> الكمبيوتر بيتجاهله خالص، وده مفيد تكتب ملاحظات لنفسك.","pts":["console.log بيطبع اللي جواه في الشاشة السوداء (الكونسول)","النص لازم يكون بين علامات تنصيص \" \"","// معناها تعليق، الكمبيوتر مش بيشوفها"],"sol":[{"label":"اطبع كلمة Hello","code":"console.log(\"Hello\");"},{"label":"اطبع أكتر من سطر","code":"console.log(\"Good morning\");\nconsole.log(\"Hello\");\nconsole.log(\"Good evening\");"},{"label":"استخدم التعليق عشان تخفي سطر","code":"console.log(\"Eggs\");\n//console.log(\"Apple\");\nconsole.log(\"Milk\");"}]},{"n":2,"name":"الحسابات والنصوص","tag":"جافاسكريبت","exp":"هنا بنفرّق بين النص والرقم. الرقم بيتكتب <b>من غير<\/b> علامات تنصيص عشان الكمبيوتر يحسبه، والنص بيتكتب <b>بعلامات تنصيص<\/b>. الجمع + والطرح - والضرب * والقسمة /. وكمان تقدر تلزق نص مع ناتج حساب في جملة واحدة بعلامة +.","pts":["\"1+1\" بتطبعها زي ما هي، لكن 1+1 بيحسبها ويطبع 2","الضرب * والقسمة /","علامة + بتلزق النصوص ببعض وبالحسابات"],"sol":[{"label":"احسب واطبع","code":"console.log(1400+3600);\nconsole.log(5*6);\nconsole.log(10/5);"},{"label":"نص ملزوق بحساب (لاحظ القوسين حوالين الحساب)","code":"console.log(\"Set of 2 coffees \" + (250 * 2) + \" codycoins\");"}]},{"n":3,"name":"المتغيرات","tag":"جافاسكريبت","exp":"المتغير ده زي علبة بتحط فيها رقم أو كلام وتديلها اسم. بنعمله بكلمة <b>let<\/b> وبعدين بنحط فيه قيمة بعلامة =. وتقدر تغيّر اللي جواه في أي وقت: القيمة الجديدة بتاخد مكان القديمة.","pts":["let fish; معناها: اعملي علبة اسمها fish","fish = 0; يعني حط فيها صفر","fish = fish + 3; يعني زوّد اللي فيها 3"],"sol":[{"label":"متغير بيتزايد","code":"let fish;\nfish = 0;\nfish = fish + 3;\nfish = fish + 7;\nconsole.log(fish); // بيطبع 10"},{"label":"مثال المصروف","code":"let allowance;\nallowance = 700;\nallowance = allowance + 1500;\nconsole.log(allowance); // بيطبع 2200"}]},{"n":4,"name":"مراجعة الفهم","tag":"مراجعة ⭐","review":1,"exp":"أول فصل مراجعة: بيراجع اللي فات (طباعة، حسابات، متغيرات) وبعده <b>اختبار منتصف الطريق<\/b> من غير تلميحات. افتكر إن الموقع بيدقّق في ترتيب الأرقام والمسافات، فاكتب الكود زي المطلوب بالظبط.","pts":["راجع: console.log والتعليق //","راجع: لزق النص بالحساب \" + (200+150) + \"","راجع: المتغيرات let"],"note":"في الاختبار مفيش تلميحات: لو غلطت بترجع تحله تاني، فذاكر الكودات دي كويس.","sol":[{"label":"اطبع تحية المساء","code":"console.log(\"Good evening\");"},{"label":"نص مع حساب (الترتيب 200+150 مهم)","code":"console.log(\"Bread and coffee for \" + (200+150) + \" codycoins\");"},{"label":"متغير","code":"let num;\nnum = 2;\nnum = num + 8;\nconsole.log(num);"}]},{"n":5,"name":"جملة if","tag":"جافاسكريبت","exp":"كلمة <b>if<\/b> معناها \"لو\". لو الشرط اللي بين القوسين صح، الكمبيوتر ينفّذ اللي جوا الأقواس المعكوفة { }. لو مش صح، بيتخطاها ويكمّل عادي. والمقارنة بنعملها بعلامتين يساوي <b>==<\/b>.","pts":["if (الشرط) { اللي هيحصل لو الشرط صح }","== بتقارن: هل القيمتين زي بعض؟","لو الشرط غلط، مفيش حاجة بتحصل"],"sol":[{"label":"لو الدرجة 100 اطبع مبروك","code":"let science = 100;\nif (science == 100){console.log(\"Increased allowance!\");}"},{"label":"مثال تاني","code":"let math = 100;\nif (math == 100){console.log(\"Get a reward\");}"}]},{"n":6,"name":"جمل if - else","tag":"جافاسكريبت","exp":"بعد if بنضيف <b>else<\/b> ومعناها \"وإلا\": لو الشرط صح نفّذ الأول، ولو غلط نفّذ اللي بعد else. واتعلمنا علامات المقارنة: أصغر من أو يساوي <b>&lt;=<\/b> وأكبر من أو يساوي <b>&gt;=<\/b>.","pts":["if ... else يعني: لو كده اعمل كده، وإلا اعمل التاني","<= أصغر من أو يساوي، و >= أكبر من أو يساوي"],"sol":[{"label":"لو الرقم 777 يبقى محظوظ وإلا حظ أوفر","code":"let num = 777;\nif (num == 777){console.log(\"lucky\");}\nelse {console.log(\"better luck next time\");}"},{"label":"الواجب لو الدرجة 50 أو أقل","code":"let math = 30;\nif (math <= 50){console.log(\"Add homework\");}\nelse {console.log(\"No homework!\");}"},{"label":"الدخول حسب السن","code":"let age = 15;\nif (age <= 16){console.log(\"No entry\");}\nelse {console.log(\"Entry allowed\");}"}]},{"n":7,"name":"Else if","tag":"جافاسكريبت","exp":"لو عندك أكتر من احتمال، بنحط <b>else if<\/b> بينهم. الكمبيوتر بيجرب الشرط الأول، لو غلط يجرب التاني، وهكذا، ولو ولا واحد صح بينفّذ الـ else الأخيرة. زي قائمة جوايز: كل رقم ليه جايزة.","pts":["else if = احتمال تاني لو الأول ماتحققش","ممكن تعمل سلسلة طويلة من الاحتمالات","else في الآخر بتلمّ أي حالة تانية"],"sol":[{"label":"قائمة الجوايز","code":"let num = 10;\nif (num == 1){console.log(\"New bicycle\");}\nelse if (num == 2){console.log(\"Pair of tickets to the aquarium\");}\nelse if (num == 3){console.log(\"10 bags of potato chips\");}\nelse if (num == 4){console.log(\"Illustrated book of sea creatures\");}\nelse {console.log(\"Stickers\");}"},{"label":"الخصم حسب عدد الناس","code":"let people = 3;\nif (people == 2){console.log(\"10% off\");}\nelse if (people >= 3){console.log(\"20% off\");}\nelse {console.log(\"retail price\");}"}]},{"n":8,"name":"مراجعة الفهم","tag":"مراجعة ⭐","review":1,"exp":"مراجعة فصول الشروط (if و else و else if) وبعدها اختبار منتصف الطريق. أهم حاجة تفتكرها: ترتيب الشروط مهم، لأن الكمبيوتر بيقف عند أول شرط صح.","pts":["راجع علامات المقارنة == و <= و >=","راجع سلسلة if / else if / else"],"sol":[{"label":"نتيجة الامتحان","code":"let test = 77;\nif (test == 100){console.log(\"Perfect score\");}\nelse if (test >= 75){console.log(\"Pass\");}\nelse {console.log(\"Make-up exam\");}"},{"label":"جايزة الكيكة","code":"let science = 80;\nif (science == 100){console.log(\"The reward is a cake\");}\nelse {console.log(\"No reward\");}"}]},{"n":9,"name":"العامل المنطقي","tag":"جافاسكريبت","exp":"ساعات بنحتاج شرطين مع بعض. علامة <b>&amp;&amp;<\/b> معناها \"و\": لازم الشرطين يبقوا صح الاتنين. وعلامة <b>||<\/b> معناها \"أو\": يكفي واحد فيهم يبقى صح.","pts":["&& = و (الاتنين لازم يتحققوا)","|| = أو (واحد يكفي)"],"sol":[{"label":"مج هدية لو العدد 2 أو أكتر والفاتورة 3000 أو أكتر","code":"let numberOfPeople = 2;\nlet fee = 3500;\nif (numberOfPeople >= 2 && fee >= 3000){console.log(\"Free mug\");}"},{"label":"خصم للأطفال أو كبار السن","code":"let age = 15;\nif (age <= 12 || age >= 65){console.log(\"30% off\");}"}]},{"n":10,"name":"العملية التكرارية","tag":"جافاسكريبت","exp":"الحلقة التكرارية <b>for<\/b> بتخليك تكرر نفس السطر مية مرة من غير ما تكتبه مية مرة. ليها 3 أجزاء بين القوسين: البداية (let i = 0)، والشرط (i &lt; 10)، والزيادة (i++ معناها زوّد واحد كل لفة).","pts":["for (let i = 0; i < 10; i++) { ... } بتلف 10 مرات","i++ اختصار لـ i = i + 1","غيّر الرقم 10 لأي عدد مرات عايزه"],"sol":[{"label":"اطبع genius عشر مرات","code":"for (let i = 0; i < 10; i++) {\n    console.log(\"genius\");\n}"},{"label":"اطبع جملة 3 مرات","code":"for (let i = 0; i < 3; i++) {\n    console.log(\"Red lorry, yellow lorry\");\n}"},{"label":"تجميع if مع && و || في سطر واحد","code":"let numberOfPeople = 2;\nlet fee = 2500;\nif (numberOfPeople >= 2 && fee >= 3000) {\n    console.log(\"Free mug\");\n} else if (numberOfPeople >= 2 || fee >= 3000) {\n    console.log(\"Complimentary cookie\");\n}"}]},{"n":11,"name":"مراجعة الفهم","tag":"مراجعة ⭐","review":1,"exp":"مراجعة العوامل المنطقية والحلقات التكرارية، وبعدها اختبار. فتكر إن for بتحتاج البداية والشرط والزيادة بالترتيب، وإن المسافات قبل السطر جوا الأقواس { } مهمة عند الموقع.","pts":["راجع && و ||","راجع for و i++"],"sol":[{"label":"خصم مجموعة الطلبة","code":"let age = 15;\nlet numberOfPeople = 7;\nif (age <= 18 && numberOfPeople >= 5) {\n    console.log(\"Student group discount\");\n}"},{"label":"اطبع Good morning عشر مرات","code":"for (let i = 0; i < 10; i++) {\n    console.log(\"Good morning\");\n}"},{"label":"اطبع Go for it خمس مرات","code":"for (let i = 0; i < 5; i++) {\n    console.log(\"Go for it\");\n}"}]},{"n":12,"name":"الدالة (1)","tag":"جافاسكريبت","exp":"الدالة <b>function<\/b> زي ماكينة: بتديلها حاجة (القيمة اللي بين القوسين) وهي تطلعلك ناتج. كلمة <b>return<\/b> معناها \"ارجّع الناتج\". وفي دوال جاهزة زي <b>Math.round<\/b> للتقريب و<b>Math.max<\/b> لأكبر رقم و<b>Math.min<\/b> لأصغر رقم.","pts":["function اسم(المدخل) { ... return الناتج; }","Math.round(10.6) → 11 بتقرب لأقرب عدد صحيح","Math.max(5,10,50) → 50 و Math.min(5,10,50) → 5"],"sol":[{"label":"دوال رياضية جاهزة","code":"console.log(Math.round(10.6)); // 11\nconsole.log(Math.max(5,10,50)); // 50\nconsole.log(Math.min(5,10,50)); // 5"},{"label":"اعمل دالة بتقسم المبلغ على 3","code":"function split3(total) {\n    let result = total / 3;\n    return result;\n}\nconsole.log(split3(2800));"},{"label":"دالة تضرب في 5","code":"function calc5(num) {\n    let result = num * 5;\n    return result;\n}\nconsole.log(calc5(10)); // 50"}]},{"n":13,"name":"الدالة (2)","tag":"جافاسكريبت","exp":"بنكمّل في الدوال: دالة بتاخد رقمين مع بعض، ودوال عشوائية. <b>Math.random()<\/b> بتطلعلك رقم عشوائي بين 0 و1، ولو ضربته في 10 وقربته لتحت بـ <b>Math.floor<\/b> يطلعلك رقم عشوائي من 0 لـ 9. زي رمي حجر نرد!","pts":["الدالة ممكن تاخد أكتر من مدخل: sum(num1, num2)","Math.floor بيقرب لتحت دايمًا (7.8 → 7)","Math.random() * 10 رقم عشوائي من 0 لأقل من 10"],"sol":[{"label":"دالة تجمع رقمين","code":"function sum(num1, num2) {\n    let result = num1 + num2;\n    return result;\n}\nconsole.log(sum(10, 20)); // 30"},{"label":"التقريب لفوق وتحت","code":"console.log(Math.round(10.5)); // 11\nconsole.log(Math.floor(10.5)); // 10"},{"label":"حظك النهاردة (عشوائي)","code":"if (Math.random() >= 0.5) {\n  console.log(\"Lucky today\");\n} else {\n  console.log(\"Unlucky today\");\n}"},{"label":"رقم عشوائي من 0 لـ 9","code":"console.log(Math.floor(Math.random() * 10));"}]},{"n":14,"name":"مراجعة الفهم","tag":"مراجعة ⭐","review":1,"exp":"مراجعة الدوال وبعدها اختبار. أهم حاجة: لما الموقع يقولك \"كمّل الدالة\" متنساش سطر <b>return result;<\/b>، من غيره الدالة بترجّع لاشيء والإجابة بتغلط.","pts":["راجع Math.round / floor / max / min / random","راجع كتابة function و return"],"sol":[{"label":"كل الدوال الجاهزة","code":"console.log(Math.round(5.7)); // 6\nconsole.log(Math.round(5.5)); // 6\nconsole.log(Math.floor(5.5)); // 5\nconsole.log(Math.max(10, 20)); // 20\nconsole.log(Math.min(10, 20)); // 10\nconsole.log(Math.random());"},{"label":"دالة القسمة على 4","code":"function split4(total) {\n    let result = total / 4;\n    return result;\n}\nconsole.log(split4(1200)); // 300"}]},{"n":15,"name":"الأنواع","tag":"جافاسكريبت","exp":"كل قيمة في الجافاسكريبت ليها نوع: رقم (number) أو نص (string). الرقم 500 حاجة، والنص \"500\" حاجة تانية خالص! الأمر <b>typeof<\/b> بيقولك النوع إيه. وتقدر تحوّل بينهم: <b>Number(\"10\")<\/b> يحوّل النص لرقم، و<b>String(500)<\/b> يحوّل الرقم لنص.","pts":["typeof 500 → \"number\" و typeof \"500\" → \"string\"","Number(\"10\") → 10 يحوّل النص لرقم","String(500) → \"500\" يحوّل الرقم لنص"],"sol":[{"label":"اعرف نوع القيمة","code":"console.log(typeof 500); // \"number\"\nconsole.log(typeof \"500 codycoins\"); // \"string\""},{"label":"التحويل بين الأنواع","code":"console.log(Number(\"10\")); // 10\nconsole.log(String(500)); // \"500\""}]},{"n":16,"name":"المصفوفة","tag":"جافاسكريبت","exp":"المصفوفة <b>array<\/b> زي قائمة مشتريات: كذا قيمة ورا بعض جوا أقواس مربعة [ ]. كل عنصر ليه رقم مكانه بيبدأ من <b>صفر<\/b> مش واحد! يعني أول عنصر رقمه [0]. وبتنفع جدًا مع حلقة for عشان تجمع كل القيم مرة واحدة.","pts":["let list = [36, 26, 28]; قائمة أرقام","list[0] أول عنصر، list[2] تالت عنصر","num.length بيقولك عدد العناصر"],"sol":[{"label":"قائمة درجات الحرارة","code":"let tempList = [36, 36, 26, 27, 28, 33, 36];\nconsole.log(tempList[2]); // 26 (العدّ من صفر)"},{"label":"اجمع كل القيم بحلقة","code":"let tempList = [36, 36, 26, 27, 28, 33, 36];\nlet total = 0;\nfor(let i = 0; i < 7; i++){\n  total = total + tempList[i];\n}\nconsole.log(total);"},{"label":"متوسط الخطوات اليومي","code":"let steps = [16000, 12000, 14605, 9920, 13805, 14500];\nlet total = 0;\nfor (let i = 0; i < 6; i++) {\n    total = total + steps[i];\n}\nconsole.log(total / 6);"}]},{"n":17,"name":"مراجعة الفهم","tag":"مراجعة ⭐","review":1,"exp":"مراجعة الأنواع والمصفوفات وبعدها اختبار. فتكر إن المصفوفة بتعد من صفر، وإن <b>===<\/b> (تلات علامات يساوي) بتقارن القيمة والنوع مع بعض، عشان كده 1 === \"1\" نتيجتها false.","pts":["راجع typeof و ===","راجع المصفوفة والعدّ من صفر"],"sol":[{"label":"الأنواع والمقارنة الدقيقة","code":"console.log(typeof 500);\nconsole.log(typeof \"500codycoins\");\nconsole.log(1 === \"1\"); // false لأن الأنواع مختلفة\nconsole.log(Number(\"5\"));\nconsole.log(String(10));"},{"label":"المصفوفة والمتوسط","code":"let tempList = [10, 15, 13, 16, 14, 12, 17];\nconsole.log(tempList[2]); // 13"},{"label":"المتوسط بحلقة","code":"let tempList = [5, 8, 7, 10, 6, 9];\nlet total = 0;\nfor (let i = 0; i < 6; i++) {\n  total = total + tempList[i];\n}\nconsole.log(total / 6);"}]},{"n":18,"name":"HTML(1)","tag":"HTML 🌐","exp":"فصل جديد ولغة جديدة! <b>HTML<\/b> هي لغة بناء صفحات الويب. بنحط المحتوى جوا \"وسوم\" (tags) زي &lt;h1&gt; للعنوان الكبير و&lt;p&gt; للفقرة. كل وسم ليه بداية ونهاية، والنهاية فيها شرطة مائلة زي &lt;/h1&gt;. وفيه وسوم للقوائم &lt;ul&gt; (نقط) و&lt;ol&gt; (أرقام) وكل سطر فيهم &lt;li&gt;، ووسم الصور &lt;img&gt; اللي بيحتاج src لاسم الصورة و alt لوصفها.","pts":["&lt;h1&gt; لحد &lt;h6&gt; عناوين من الكبير للصغير، و &lt;p&gt; فقرة عادية","&lt;br&gt; بينزل سطر جديد من غير وسم نهاية","&lt;ul&gt; قائمة بنقط و &lt;ol&gt; قائمة بأرقام، وجواهم &lt;li&gt; لكل عنصر","&lt;img src=&quot;اسم-الصورة.png&quot;&gt; و alt وصف للصورة","&lt;!-- كده بتكتب تعليق في HTML --&gt;"],"note":"الموقع حساس جدًا للمسافات: السطور اللي جوا ul و ol بتبدأ بمسافتين زي المثال بالظبط.","sol":[{"label":"عناوين وفقرة","code":"<h1>Cody's Notepad<\/h1>\n<h2>Today's shopping list<\/h2>\n<p>Bread<\/p>"},{"label":"سطر جديد بـ br","code":"<p>Bread<br>Ham<br>Cheese<\/p>"},{"label":"قائمة بنقط (ul)","code":"<h1>Shopping List<\/h1>\n<ul>\n  <li>Tomato<\/li>\n  <li>Onion<\/li>\n  <li>Mushroom<\/li>\n  <li>Garlic<\/li>\n<\/ul>"},{"label":"قائمة بأرقام (ol)","code":"<h1>Tomorrow's Schedule<\/h1>\n<ol>\n  <li>Science<\/li>\n  <li>Math<\/li>\n  <li>Music<\/li>\n  <li>History<\/li>\n  <li>Physical Education<\/li>\n<\/ol>"},{"label":"صور مع وصف alt","code":"<h1>Cooking Wishlist<\/h1>\n<ul>\n  <li>Curry rice<br><img src=\"curry.png\"><\/li>\n  <li>Japanese rice omelette<br><img src=\"omelette.png\"><\/li>\n  <li>Pasta<br><img src=\"pasta.png\" alt=\"Tomato sauce pasta\"><\/li>\n<\/ul>"}]},{"n":19,"name":"CSS(1)","tag":"CSS 🎨","exp":"<b>CSS<\/b> هي لغة التجميل: بتغيّر ألوان وشكل صفحتك. بنكتب اسم الوسم وبعدين جوا أقواس معكوفة الخاصية والقيمة زي <b>color: red;<\/b>. وعشان تلوّن كل عنصر لوحده بنعمل اسم صنف (class) في الـ HTML وبننده عليه في CSS بنقطة قبل اسمه زي <b>.sea<\/b>.","pts":["color لون الكلام، background-color لون الخلفية","font-weight: bold يخلي الخط تخين، و font-size: 10px يتحكم في حجمه","class=\"sea\" في HTML و .sea{ ... } في CSS","/* كده بتكتب تعليق في CSS */"],"sol":[{"label":"تلوين العنوان والفقرة","code":"h1{\n  color: blue;\n}\np{\n  color: red;\n}"},{"label":"لون الخلفية","code":"h1{\n  background-color: yellow;\n}\np{\n  background-color: orange;\n}"},{"label":"سماكة وحجم الخط","code":"p {\n  font-weight: bold;\n}\np {\n  font-size : 50px;\n}"},{"label":"الأصناف: سمك وجبل","code":"/* في HTML: <p class=\"sea\"> و <p class=\"mountains\"> */\n.sea{\n  color: blue;\n}\n.mountains{\n  color: green;\n}"},{"label":"تفاح وبطيخ","code":"/* <p class=\"apple\">Apple<\/p> و <p class=\"watermelon\"> */\n.apple{\n  color:red;\n}\n.watermelon{\n  color:green;\n}"}]},{"n":20,"name":"مراجعة الفهم","tag":"مراجعة ⭐","review":1,"exp":"آخر فصل: مراجعة شاملة لـ HTML و CSS مع بعض، وبعدها اختبار منتصف الطريق من 9 أسئلة. هنا بتجمع كل اللي اتعلمته: وسوم وقوائم وصور، وألوان وأصناف. لو ركزت في الأمثلة دي هتعدّي بسهولة.","pts":["راجع وسوم h1 و h2 و p و br و ul/ol/li و img","راجع color و background-color و font-weight والأصناف"],"note":"في سؤال alt خد بالك: علامة الـ ' العادية مش ’ المعوجة، والموقع بيرفض المعوجة.","sol":[{"label":"صفحة خطة سفر","code":"<h1>Travel Itinerary<\/h1>\n<h2>Packing List<\/h2>\n<ul>\n  <li>Wallet<\/li>\n  <li>Hat<\/li>\n  <li>Handkerchief<\/li>\n<\/ul>"},{"label":"قائمة مرقمة لطريقة الشوربة","code":"<h1>How to Make Tomato Soup<\/h1>\n<ol>\n  <li>Boil water<\/li>\n  <li>Add ingredients<\/li>\n  <li>Adjust the seasoning<\/li>\n<\/ol>"},{"label":"صفحة فيها صورة بوصف","code":"<h1>Cody's Page<\/h1>\n<p>My name is Cody.<\/p>\n<img src=\"miss.png\" alt=\"Cody's striking pose\">"},{"label":"تحيات العالم بألوان مختلفة","code":"/* HTML */\n<h1>Greetings of the World<\/h1>\n<p class=\"japanese\">Konnichiwa<\/p>\n<p class=\"english\">Hello<\/p>\n<p class=\"french\">Bonjour<\/p>\n\n/* CSS */\nh1 {\n  color: red;\n  background-color: yellow;\n}\np {\n  font-weight: bold;\n}\n.japanese{\n  color: lime;\n}\n.english{\n  color: purple;\n}\n.french{\n  color: navy;\n}"}]}];
+const NEW = [
+{n:21,name:"الشروط (4)",tag:"جافاسكريبت",isnew:1,
+ exp:"الفصل ده بيجمّع كل الشروط: <b>if</b> و <b>else if</b> و <b>else</b>. وبنتعلم حاجتين جداد: الأوّل <b>النطاق (scope)</b>: أي متغير بتعمله جوا الأقواس { } بتاعة if بيعيش جواها بس، وبرّاها بيبقى مش موجود. والتاني <b>الـ if المتداخلة</b>: يعني if جوا if، زي ما تقول: لو نجحت، وكمان لو كنت الأول، خد الكأس.",
+ pts:["else if معناها: لو الشرط اللي قبلها غلط جرّب ده","المتغير اللي اتعمل جوا { } مينفعش تستخدمه برّاها (هيطلع خطأ)","الـ if اللي جوا if مش بتشتغل إلا لو الأولى اتحققت"],
+ sol:[
+ {label:"برنامج الجوايز: ستيك أو آيس كريم أو من غير ألعاب",code:'let science = 80;\nif (science == 100) {\n  console.log("Reward: steak");\n} else if (science >= 80) {\n  console.log("Reward: ice cream");\n} else {\n  console.log("No games for 1 week.");\n}'},
+ {label:"تدريب على العوامل (>= و <= و && و ||)",code:'let score = 85;\nlet numberOfPeople = 3;\nlet total = 3333;\nconsole.log(score >= 80);\nconsole.log(score <= 40);\nconsole.log(numberOfPeople >= 3 && total == 3333);\nconsole.log(numberOfPeople >= 10 || total >= 12000);'},
+ {label:"النطاق: المتغير جوا الأقواس بيعيش جواها بس",code:'let contest = 1;\nif (contest == 1) {\n  let reward = 30000;\n  console.log(reward + " codycoins GET");\n}\n// لو كتبت هنا console.log(reward); هيطلع خطأ!'},
+ {label:"if جوا if (الاختبار والكأس)",code:'let score = 90;\nlet rank = 1;\nif (score >= 80) {\n  console.log("Test Passed");\n  if (rank == 1) {\n    console.log("Trophy Acquired");\n  }\n}'},
+ {label:"تمرين البطولة: السمك المصطاد",code:'let rank = 1;\nlet fishCaught = 27;\nif (rank == 1) {\n  console.log("Regional Champion");\n  if (fishCaught >= 30) {\n    console.log("New Tournament Record");\n  }\n}'}],
+ note:"اتحل على الموقع: الفصل كله + اختبار المراجعة (9 من 9)."},
+{n:22,name:"التكرار (2)",tag:"جافاسكريبت",isnew:1,
+ exp:"رجعنا للحلقة <b>for</b> اللي بتكرر الشغل كذا مرة. دلوقتي بنفهم تفاصيلها: <b>let i = 0</b> بداية العدّاد، <b>i < 3</b> الشرط اللي لو فضل صح الحلقة تكمّل، و <b>i++</b> بتزوّد العدّاد 1 كل لفّة. وكمان بنحط <b>if</b> جوا الحلقة عشان حاجة تحصل في لفّة معيّنة بس، ونتعلم الاختصار <b>+=</b>.",
+ pts:["for (البداية; الشرط; الزيادة) { الشغل }","المتغير i اللي جوا for مش بيتشاف برّاها (نفس فكرة النطاق)","i بيبدأ من 0، فاللفّة التالتة قيمة i فيها 2","i += 3 معناها نفس i = i + 3 بس أقصر"],
+ sol:[
+ {label:"اطبع جملة 3 مرات",code:'for (let i = 0; i < 3; i++) {\n  console.log("She sells seashells by the seashore.");\n}'},
+ {label:"النطاق: i مش موجود برّا الحلقة",code:'for (let i = 0; i < 3; i++) {\n  console.log(i); // 0 ثم 1 ثم 2\n}\n// console.log(i); // خطأ! i اتعرّف جوا for'},
+ {label:"if جوا for: جدول التمارين",code:'for (let i = 0; i < 5; i++) {\n  console.log("sit-up");\n  if (i == 2) {\n    console.log("running");\n  }\n}'},
+ {label:"اطبع lunch box و library book و fruit",code:'for (let i = 0; i < 5; i++) {\n  console.log("lunch box");\n  if (i == 1) {\n    console.log("library book");\n  }\n  if (i == 3) {\n    console.log("fruit");\n  }\n}'},
+ {label:"الاختصار +=",code:'let num = 0;\nnum += 5; // نفس num = num + 5\nconsole.log(num);'}],
+ note:"اتحل على الموقع: الفصل كله + اختبار المراجعة (9 من 9)."}
+];
+const LESSONS = OLD.concat(NEW);
+
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function hl(code,lang){
+  let e=esc(code);
+  if(lang==='js') return e.replace(/(\/\/.*$)|("[^"\n]*"|'[^'\n]*')|\b(let|const|if|else|for|function|return|typeof|while)\b|\b(\d+(?:\.\d+)?)\b/gm,(m,c,s,k,n)=>c?'<span class="cm">'+c+'</span>':s?'<span class="str">'+s+'</span>':k?'<span class="kw">'+k+'</span>':'<span class="numc">'+n+'</span>');
+  if(lang==='css') return e.replace(/(\/\*[\s\S]*?\*\/)|([a-z-]+)(\s*:)|([.#]?[a-zA-Z][\w-]*)(\s*\{)/g,(m,c,p,co,sel,br)=>c?'<span class="cm">'+c+'</span>':p?'<span class="pr">'+p+'</span>'+co:'<span class="tg">'+sel+'</span>'+br);
+  return e.replace(/(\/\*[\s\S]*?\*\/)|(&lt;\/?[a-zA-Z0-9]+)([^&]*?)(\/?&gt;)/g,(m,c,t,a,g)=>c?'<span class="cm">'+c+'</span>':'<span class="tg">'+t+'</span>'+a.replace(/([a-z-]+)=("[^"]*")/g,'<span class="at">$1</span>=<span class="str">$2</span>')+'<span class="tg">'+g+'</span>');
+}
+function runJS(code){
+  return new Promise(res=>{
+    const src='const out=[];const fmt=x=>typeof x==="string"?x:(typeof x==="object"&&x!==null?JSON.stringify(x):String(x));const c={log:(...a)=>{if(out.length<200)out.push(a.map(fmt).join(" "))}};try{new Function("console",'+JSON.stringify(code)+')(c)}catch(e){out.push("❌ "+e.name+": "+e.message)}postMessage(out)';
+    let w;try{w=new Worker(URL.createObjectURL(new Blob([src])))}catch(e){ // fallback
+      const out=[];try{new Function('console',code)({log:(...a)=>out.push(a.join(' '))})}catch(er){out.push('❌ '+er.name+': '+er.message)};return res(out)}
+    const t=setTimeout(()=>{w.terminate();res(['⏱ البرنامج بيلف للأبد! راجع الشرط بتاع الحلقة.'])},1500);
+    w.onmessage=e=>{clearTimeout(t);w.terminate();res(e.data)};
+    w.onerror=e=>{clearTimeout(t);res(['❌ '+(e.message||'خطأ')])};
+  });
+}
+function langOf(L){return L.n===18?'html':L.n===19?'css':L.n===20?'mix':'js'}
+const ST=JSON.parse(localStorage.getItem('qureo22')||'{}');
+function save(){localStorage.setItem('qureo22',JSON.stringify(ST));upd()}
+function upd(){const c=Object.values(ST).filter(Boolean).length;$('#doneCnt').textContent=c;$('#bar i').style.width=(c/22*100)+'%';
+  document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('done',!!ST[a.dataset.n]))}
+function confetti(){for(let i=0;i<40;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=['#7c5cff','#22d3ee','#34d399','#fbbf24','#fb7185'][i%5];d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+
+/* ===== animations: each gets (host, cfg) ===== */
+const ANIM={
+ print(h,c){
+  h.innerHTML='<div class="twocol"><pre class="cb"></pre><div class="term"><div class="mono" style="color:#6b7a9c">&gt; الشاشة السوداء (الكونسول)</div><div class="o"></div><span class="cur"></span></div></div><div style="margin-top:10px"><button class="btn go">▶ شغّل الكود</button></div>';
+  $('pre',h).innerHTML=hl(c.code,'js');const o=$('.o',h);
+  $('button',h).onclick=async()=>{o.innerHTML='';for(const l of c.out){const d=document.createElement('div');d.className='l mono';o.appendChild(d);for(const ch of l){d.textContent+=ch;await sleep(45)}await sleep(250)}}},
+ box(h,c){
+  h.innerHTML='<div class="row-flex" style="align-items:flex-start;gap:24px"><div class="vbox"><span class="vlab">'+c.name+'</span><span class="v">?</span></div><div style="flex:1;min-width:220px"><div class="steps" style="display:flex;flex-direction:column;gap:6px"></div></div></div><div style="margin-top:10px"><button class="btn">⏭ الخطوة الجاية</button> <button class="btn alt">↺ من الأول</button></div><div class="mut" style="color:var(--mut);margin-top:8px;font-size:14px" id="bx"></div>';
+  const st=$('.steps',h),v=$('.v',h),b=$('.vbox',h);let i=-1;
+  c.steps.forEach(s=>{const d=document.createElement('div');d.className='step mono';d.textContent=s.code;st.appendChild(d)});
+  const go=()=>{i++;if(i>=c.steps.length){i=-1;[...st.children].forEach(x=>x.classList.remove('on'));v.textContent='?';return}[...st.children].forEach((x,k)=>x.classList.toggle('on',k===i));v.textContent=c.steps[i].val;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('#bx',h).textContent=c.steps[i].say};
+  $('.btn',h).onclick=go;$('.btn.alt',h).onclick=()=>{i=-1;[...st.children].forEach(x=>x.classList.remove('on'));v.textContent='?';$('#bx',h).textContent=''}},
+ ifflow(h,c){
+  h.innerHTML='<div class="row-flex"><b class="mono">'+c.v+' =</b><input type="range" min="'+c.min+'" max="'+c.max+'" value="'+c.val+'"><b class="mono ctr" style="min-width:60px">'+c.val+'</b></div><div class="br" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div><div style="margin-top:10px" class="res"></div>';
+  const r=$('input',h),n=$('.ctr',h),br=$('.br',h),res=$('.res',h);
+  const draw=()=>{const v=+r.value;n.textContent=v;br.innerHTML='';let won=false,out='';c.rules.forEach((x,i)=>{const d=document.createElement('div');d.className='branch mono';d.style.direction='ltr';d.style.textAlign='left';d.textContent=(i==0?'if ':(x.t==='else'?'':'else if '))+(x.t==='else'?'else':'('+x.t+')')+'  →  '+x.o;
+    if(won)d.classList.add('skip');else if(x.f(v)){d.classList.add('win');won=true;out=x.o}else d.classList.add('fail');br.appendChild(d)});
+    res.innerHTML='الكمبيوتر يطبع: '+(out?'<span class="printed">'+esc(out)+'</span>':'<b>ولا حاجة</b> (مفيش شرط اتحقق)')};
+  r.oninput=draw;draw()},
+ logic(h,c){
+  h.innerHTML='<div class="row-flex" style="gap:22px"><div><div class="mono" style="margin-bottom:6px">'+c.a+'</div><button class="sw" data-k="a"></button></div><div><div class="mono" style="margin-bottom:6px">'+c.b+'</div><button class="sw" data-k="b"></button></div><div><div style="margin-bottom:6px">العامل:</div><button class="btn alt" id="md">&amp;&amp; (و)</button></div><div class="lamp">💡</div></div><div class="mono" id="ex" style="margin-top:12px;color:var(--acc2)"></div><div id="sy" style="margin-top:6px"></div>';
+  const S={a:0,b:0};let and=1;const L=$('.lamp',h);
+  const d=()=>{const r=and?(S.a&&S.b):(S.a||S.b);L.classList.toggle('on',!!r);$('#ex',h).textContent=(S.a?'true':'false')+(and?' && ':' || ')+(S.b?'true':'false')+'  =  '+(r?'true':'false');$('#sy',h).textContent=and?'&&: لازم الاتنين يكونوا صح عشان النتيجة صح.':'||: كفاية واحد بس يكون صح.'};
+  h.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{S[s.dataset.k]^=1;s.classList.toggle('on',!!S[s.dataset.k]);d()});
+  $('#md',h).onclick=e=>{and^=1;e.target.innerHTML=and?'&amp;&amp; (و)':'|| (أو)';d()};d()},
+ loop(h,c){
+  h.innerHTML='<div class="row-flex"><span>عدد اللفّات:</span><input type="range" min="1" max="10" value="'+c.n+'"><b class="ctr cn" style="min-width:30px">'+c.n+'</b><button class="btn go">▶ شغّل الحلقة</button></div><div class="row-flex" style="margin-top:12px"><span class="mono">i =</span><span class="ctr ci">-</span><span class="mono" id="cd" style="color:var(--mut)"></span></div><div class="lo" style="margin-top:8px;min-height:44px"></div>';
+  const r=$('input',h),lo=$('.lo',h);r.oninput=()=>$('.cn',h).textContent=r.value;let busy=0;
+  $('.go',h).onclick=async()=>{if(busy)return;busy=1;lo.innerHTML='';const n=+r.value;for(let i=0;i<n;i++){$('.ci',h).textContent=i;$('#cd',h).textContent='i < '+n+' ؟ صح ✔ (لفّة رقم '+(i+1)+')';
+    const s=document.createElement('span');s.className='item';s.textContent=c.text;lo.appendChild(s);
+    if(c.ifAt!==undefined&&i===c.ifAt){const x=document.createElement('span');x.className='item sp';x.textContent=c.ifText;lo.appendChild(x);$('#cd',h).textContent='i == '+c.ifAt+' ✔ اتنفّذت if'}
+    await sleep(650)}
+   $('.ci',h).textContent=n;$('#cd',h).textContent='i < '+n+' ؟ غلط ✘ الحلقة وقفت';busy=0}},
+ machine(h,c){
+  h.innerHTML='<div class="row-flex" style="gap:14px;justify-content:center"><div><div class="mono" style="font-size:12px;color:var(--mut)">'+c.inl+'</div><input class="in" type="number" value="'+c.val+'" step="any"></div><div class="ball" id="b1">'+c.val+'</div><div class="mach">'+c.name+'</div><div class="ball" id="b2" style="opacity:0">?</div></div><div style="text-align:center;margin-top:12px"><button class="btn go">▶ ادخل للماكينة</button></div><div class="mono" id="mo" style="text-align:center;margin-top:10px;color:var(--acc2)"></div>';
+  const inp=$('input',h),b1=$('#b1',h),b2=$('#b2',h),m=$('.mach',h);inp.oninput=()=>b1.textContent=inp.value;
+  $('.go',h).onclick=async()=>{b2.style.opacity=0;b1.style.transform='translateX(-60px)';await sleep(150);b1.style.transform='translateX(-110px) scale(.4)';m.classList.remove('work');void m.offsetWidth;m.classList.add('work');await sleep(700);b1.style.transform='none';const out=c.f(+inp.value);b2.textContent=Number.isInteger(out)?out:(+out.toFixed(4));b2.style.opacity=1;b2.animate([{transform:'translateX(-70px) scale(.4)'},{transform:'none'}],{duration:500});$('#mo',h).textContent=c.say(+inp.value,b2.textContent)}},
+ array(h,c){
+  h.innerHTML='<div class="row-flex" style="gap:10px;margin-bottom:30px" id="cs"></div><div class="mono" id="ar" style="color:var(--acc2);min-height:26px">دوس على أي خانة</div><div style="margin-top:10px"><button class="btn go">➕ اجمع كل القيم بحلقة</button> <b class="mono" id="tt" style="margin-inline-start:10px"></b></div>';
+  const cs=$('#cs',h);c.arr.forEach((v,i)=>{const d=document.createElement('div');d.className='cell';d.innerHTML=v+'<i>['+i+']</i>';d.onclick=()=>{cs.querySelectorAll('.cell').forEach(x=>x.classList.remove('on'));d.classList.add('on');$('#ar',h).textContent=c.name+'['+i+']  =  '+v};cs.appendChild(d)});
+  $('.go',h).onclick=async()=>{let t=0;const cells=[...cs.children];for(let i=0;i<c.arr.length;i++){cells.forEach(x=>x.classList.remove('on'));cells[i].classList.add('on');t+=c.arr[i];$('#tt',h).textContent='total = '+t+'   (i = '+i+')';await sleep(600)}cells.forEach(x=>x.classList.remove('on'));$('#ar',h).textContent='الحلقة خلصت: المجموع '+t+(c.avg?' والمتوسط '+(t/c.arr.length).toFixed(1):'')}},
+ types(h,c){
+  h.innerHTML='<div class="row-flex" style="gap:10px" id="ts"></div><div class="mono" id="to" style="margin-top:14px;color:var(--acc2);min-height:26px">دوس على أي قيمة وشوف نوعها</div><div style="margin-top:10px" class="row-flex"><input class="in" id="ti" value="42" style="width:160px"><button class="btn">اعرف النوع</button></div><div class="mono" id="tr" style="margin-top:8px"></div>';
+  const ts=$('#ts',h);c.vals.forEach(v=>{const b=document.createElement('button');b.className='btn alt mono';b.textContent=v.s;b.onclick=()=>{$('#to',h).textContent='typeof '+v.s+'  →  "'+v.t+'"'};ts.appendChild(b)});
+  $('.btn:not(.alt)',h).onclick=()=>{const t=$('#ti',h).value;const isn=t.trim()!==''&&!isNaN(t);$('#tr',h).textContent=isn?'"'+t+'" لو اتكتب من غير تنصيص: number ، ولو بين تنصيص "'+t+'": string':'"'+t+'" نص (string) لأنه مش رقم'}},
+ htmlbuild(h,c){
+  h.innerHTML='<div class="twocol"><div><pre class="cb" style="min-height:140px"></pre></div><div><iframe class="pv" sandbox=""></iframe></div></div><div style="margin-top:10px"><button class="btn">⏭ ضيف سطر</button> <button class="btn alt">↺ من الأول</button></div>';
+  let i=0;const pre=$('pre',h),fr=$('iframe',h);const d=()=>{const t=c.steps.slice(0,i).join('\n');pre.innerHTML=hl(t,'html');fr.srcdoc='<body style="font-family:sans-serif;padding:8px;color:#111">'+t+'</body>'};
+  $('.btn',h).onclick=()=>{i=i>=c.steps.length?0:i+1;d()};$('.btn.alt',h).onclick=()=>{i=0;d()};d()},
+ cssbuild(h,c){
+  h.innerHTML='<div class="row-flex" style="gap:16px"><label>لون الكلام <input type="color" id="c1" value="#3b82f6"></label><label>لون الخلفية <input type="color" id="c2" value="#fde68a"></label><label>حجم الخط <input type="range" min="14" max="48" value="22" id="c3"></label><label><input type="checkbox" id="c4"> bold</label></div><div class="twocol" style="margin-top:12px"><pre class="cb"></pre><iframe class="pv" sandbox="" style="margin:0"></iframe></div>';
+  const g=()=>{const css='p {\n  color: '+$('#c1',h).value+';\n  background-color: '+$('#c2',h).value+';\n  font-size: '+$('#c3',h).value+'px;\n  font-weight: '+($('#c4',h).checked?'bold':'normal')+';\n}';$('pre',h).innerHTML=hl(css,'css');$('iframe',h).srcdoc='<style>'+css+'</style><h1 style="font-family:sans-serif">Hello</h1><p style="font-family:sans-serif">أنا فقرة بتتلوّن قدامك</p>'};
+  h.querySelectorAll('input').forEach(x=>x.oninput=g);g()},
+ nested(h,c){
+  h.innerHTML='<div class="row-flex" style="gap:18px"><div class="row-flex"><span class="mono">score</span><input type="range" min="0" max="100" value="90" id="s"><b class="ctr" id="sv" style="min-width:50px;font-size:22px">90</b></div><div class="row-flex"><span class="mono">rank</span><input type="range" min="1" max="5" value="1" id="r"><b class="ctr" id="rv" style="min-width:30px;font-size:22px">1</b></div></div><div class="nest mono" id="o" style="margin-top:20px"><span class="lbl">if (score &gt;= 80) {</span><div id="p1" style="min-height:26px;direction:ltr;text-align:left"></div><div class="nest" id="i" style="margin-top:8px"><span class="lbl">if (rank == 1) {</span><div id="p2" style="min-height:26px;direction:ltr;text-align:left"></div></div></div><div style="margin-top:10px;color:var(--mut)" id="ns"></div>';
+  const d=()=>{const s=+$('#s',h).value,r=+$('#r',h).value;$('#sv',h).textContent=s;$('#rv',h).textContent=r;const a=s>=80,b=a&&r==1;$('#o',h).classList.toggle('lit',a);$('#i',h).classList.toggle('lit',b);$('#p1',h).innerHTML=a?'<span class="printed">Test Passed</span>':'';$('#p2',h).innerHTML=b?'<span class="printed">Trophy Acquired</span>':'';$('#ns',h).textContent=!a?'الدرجة أقل من 80: الصندوق الكبير اتقفل، فالصندوق اللي جواه ماتجرّبش أصلًا.':(b?'الاتنين اتحققوا: طبع الرسالتين.':'عدّيت الأول بس: طبع Test Passed وماخدش الكأس.')};
+  h.querySelectorAll('input').forEach(x=>x.oninput=d);d()},
+ scope(h,c){
+  h.innerHTML='<div class="nest mono" style="padding-top:18px"><span class="lbl">'+c.open+'</span><div class="row-flex"><div class="vbox" id="vb" style="width:150px;height:70px;font-size:22px"><span class="vlab">'+c.v+'</span>'+c.val+'</div><span style="color:var(--mut);font-family:Tajawal">المتغير عايش هنا جوا الأقواس</span></div></div><div style="margin-top:12px" class="row-flex"><button class="btn">استخدم '+c.v+' جوا الأقواس</button><button class="btn alt">استخدم '+c.v+' برّا الأقواس</button></div><div id="so" style="margin-top:10px;min-height:30px"></div>';
+  const bt=h.querySelectorAll('button');bt[0].onclick=()=>{$('#so',h).innerHTML='<span class="printed">'+esc(c.ok)+'</span>';const b=$('#vb',h);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+  bt[1].onclick=()=>{$('#so',h).innerHTML='<span class="err mono">❌ ReferenceError: '+c.v+' is not defined</span><div style="color:var(--mut);margin-top:4px">'+c.why+'</div>';const b=$('#vb',h);b.animate([{opacity:1},{opacity:.1},{opacity:1}],{duration:600})}}
+};
+
+/* ===== per-chapter extras ===== */
+const X={
+1:{anim:[['print',{out:['Good morning','Hello','Good evening']}]],ai:1,an:['اطبع Good morning على الشاشة','اطبع Hello','اطبع Good evening. الأوامر بتتنفذ من فوق لتحت بالترتيب'],
+   q:{q:'إيه اللي يخلّي الكمبيوتر يتجاهل السطر؟',o:['// في أول السطر','; في آخره','() حواليه'],a:0,w:'علامة // بتعمل تعليق، والكمبيوتر مش بيقراه.'}},
+2:{anim:[['machine',{name:'الآلة الحاسبة',inl:'ادخل رقم x',val:7,f:v=>v*5,say:(a,b)=>a+' * 5 = '+b}]],ai:0,an:['1400+3600 بتتحسب الأول والنتيجة 5000','5*6 يعني 5 ضرب 6 = 30','10/5 يعني 10 قسمة 5 = 2'],
+   q:{q:'إيه اللي هيطبعه console.log("1+1") ؟',o:['2','1+1','خطأ'],a:1,w:'لأنه بين علامات تنصيص يعني نص، والنص بيتطبع زي ما هو. من غير تنصيص كان هيطبع 2.',m:1}},
+3:{anim:[['box',{name:'fish',steps:[{code:'let fish;',val:'؟',say:'عملنا علبة اسمها fish وهي لسه فاضية.'},{code:'fish = 0;',val:0,say:'حطينا صفر جواها.'},{code:'fish = fish + 3;',val:3,say:'خدنا اللي في العلبة (0) وزوّدنا 3.'},{code:'fish = fish + 7;',val:10,say:'3 + 7 = 10. القيمة الجديدة بتاخد مكان القديمة.'}]}]],ai:0,
+   an:['اعمل علبة اسمها fish (لسه فاضية)','حط صفر جواها','زوّد 3 على اللي جواها فيبقى 3','زوّد 7 فيبقى 10','اطبع اللي في العلبة: 10'],
+   q:{q:'لو fish = 10 وكتبنا fish = fish + 5 ، قيمة fish بقت كام؟',o:['5','10','15'],a:2,w:'10 + 5 = 15 والقيمة الجديدة بتاخد مكان القديمة.'}},
+4:{anim:[['box',{name:'num',steps:[{code:'let num;',val:'؟',say:'علبة فاضية.'},{code:'num = 2;',val:2,say:'حطينا 2.'},{code:'num = num + 8;',val:10,say:'2 + 8 = 10.'}]}]],ai:2,an:['اعمل المتغير num','حط فيه 2','زوّد 8 فيبقى 10','اطبع 10'],
+   q:{q:'أنهي سطر بيعمل متغير جديد؟',o:['let age = 10;','age + 10;','console.log(age);'],a:0,w:'let هي الكلمة اللي بتعمل المتغير.',m:1}},
+5:{anim:[['ifflow',{v:'science',min:0,max:100,val:100,rules:[{t:'science == 100',f:v=>v==100,o:'Increased allowance!'}]}]],ai:0,an:['اعمل متغير science وقيمته 100','لو science == 100 اطبع الرسالة. (علامتين == للمقارنة)'],
+   q:{q:'أنهي كود بيقارن مش بيحط قيمة؟',o:['science = 100','science == 100','science => 100'],a:1,w:'علامة = بتحط قيمة، لكن == بتسأل: هل هو بيساوي؟',m:1}},
+6:{anim:[['ifflow',{v:'num',min:700,max:800,val:777,rules:[{t:'num == 777',f:v=>v==777,o:'lucky'},{t:'else',f:()=>true,o:'better luck next time'}]}]],ai:0,an:['عملنا متغير num قيمته 777','لو num == 777 اطبع lucky','وإلا (أي حاجة تانية) اطبع better luck next time'],
+   q:{q:'إمتى بيتنفذ else ؟',o:['لما شرط if يطلع غلط','دايمًا','لما شرط if يطلع صح'],a:0,w:'else معناها "غير كده": بتشتغل لو الشرط ماتحققش.'}},
+7:{anim:[['ifflow',{v:'people',min:0,max:6,val:3,rules:[{t:'people == 2',f:v=>v==2,o:'10% off'},{t:'people >= 3',f:v=>v>=3,o:'20% off'},{t:'else',f:()=>true,o:'retail price'}]}]],ai:1,an:['3 أشخاص','لو 2 اطبع خصم 10%','وإلا لو 3 أو أكتر اطبع خصم 20%','وإلا اطبع السعر العادي'],
+   q:{q:'لو people = 5 إيه اللي هيتطبع في الكود فوق؟',o:['10% off','20% off','retail price'],a:1,w:'5 >= 3 فالشرط التاني اتحقق وبعده الكمبيوتر بيقفل ومايكملش.'}},
+8:{anim:[['ifflow',{v:'test',min:0,max:100,val:77,rules:[{t:'test == 100',f:v=>v==100,o:'Perfect score'},{t:'test >= 75',f:v=>v>=75,o:'Pass'},{t:'else',f:()=>true,o:'Make-up exam'}]}]],ai:0,an:['درجة الامتحان 77','لو 100 بالظبط: Perfect score','وإلا لو 75 أو أكتر: Pass','غير كده: امتحان تعويضي'],
+   q:{q:'درجة 75 هتطلع إيه؟',o:['Perfect score','Pass','Make-up exam'],a:1,w:'75 >= 75 صح، فبيطبع Pass.'}},
+9:{anim:[['logic',{a:'age < 12',b:'age >= 65'}]],ai:0,an:['عدد الناس 2','الفاتورة 3500','لو الاتنين شروط صح (&&) اطبع Free mug'],
+   q:{q:'إمتى نتيجة (A || B) تبقى true؟',o:['لما الاتنين true بس','لما واحد على الأقل true','لما الاتنين false'],a:1,w:'|| معناها أو: كفاية واحد.'}},
+10:{anim:[['loop',{n:5,text:'genius'}]],ai:0,an:['ابدأ العدّاد i من 0، كمّل طول ما i أقل من 10، وزوّد i بواحد كل لفّة','اطبع genius','قفلة الحلقة: ارجع للأول لحد ما الشرط يبقى غلط'],
+   q:{q:'for (let i = 0; i < 4; i++) هتلف كام مرة؟',o:['3','4','5'],a:1,w:'i بتاخد 0 و1 و2 و3، يعني 4 مرات.'}},
+11:{anim:[['loop',{n:10,text:'Good morning'}]],ai:0,an:['عمر الطالب 15','عدد الناس 7','لو أقل من 18 و5 ناس أو أكتر','اطبع خصم مجموعة الطلبة','قفلة if'],
+   q:{q:'لو عايز تطبع حاجة 5 مرات، تكتب:',o:['i < 5','i == 5','i > 5'],a:0,w:'i < 5 بتخلي الحلقة تلف 5 مرات (0 لـ 4).',m:1}},
+12:{anim:[['machine',{name:'split3',inl:'total',val:2800,f:v=>v/3,say:(a,b)=>'split3('+a+') بترجّع '+b}]],ai:1,an:['اعمل دالة اسمها split3 بتاخد مبلغ total','احسب الناتج: المبلغ ÷ 3','رجّع الناتج لبرّه','قفلة الدالة','نادي الدالة وادّيها 2800 واطبع الناتج'],
+   q:{q:'كلمة return بتعمل إيه؟',o:['بتطبع الناتج','بترجّع الناتج لمكان ما اتنادت الدالة','بتمسح الدالة'],a:1,w:'return بتسلّم النتيجة لمن نادى الدالة.'}},
+13:{anim:[['machine',{name:'Math.round',inl:'رقم عشري',val:10.5,f:v=>Math.round(v),say:(a,b)=>'Math.round('+a+') = '+b+' (بتقرّب لأقرب رقم)'}],['machine',{name:'Math.floor',inl:'رقم عشري',val:10.5,f:v=>Math.floor(v),say:(a,b)=>'Math.floor('+a+') = '+b+' (بتنزل لتحت دايمًا)'}]],ai:0,an:['دالة sum بتاخد رقمين','اجمعهم','رجّع المجموع','قفلة الدالة','نادي sum بـ 10 و 20 والناتج 30'],
+   q:{q:'Math.floor(7.9) بتدّي كام؟',o:['8','7','7.9'],a:1,w:'floor بتشيل الكسر وتنزل لتحت.'}},
+14:{anim:[['machine',{name:'Math.max',inl:'رقم تاني (مع 10)',val:20,f:v=>Math.max(10,v),say:(a,b)=>'Math.max(10, '+a+') = '+b}]],ai:0,an:['round(5.7) تقرّب لـ 6','round(5.5) برضه 6','floor(5.5) تنزل لـ 5','max بترجّع الأكبر 20','min بترجّع الأصغر 10','random رقم عشوائي بين 0 و 1'],
+   q:{q:'Math.min(4, 9, 2) = ?',o:['9','2','4'],a:1,w:'min بترجّع أصغر رقم.'}},
+15:{anim:[['types',{vals:[{s:'500',t:'number'},{s:'"500"',t:'string'},{s:'true',t:'boolean'},{s:'"Hello"',t:'string'}]}]],ai:0,an:['"number" لأن 500 رقم من غير تنصيص','"string" لأنه نص بين تنصيص'],
+   q:{q:'typeof "10" بتطلع إيه؟',o:['number','string','boolean'],a:1,w:'أي حاجة بين تنصيص هي string حتى لو شبه الرقم.'}},
+16:{anim:[['array',{name:'tempList',arr:[36,36,26,27,28,33,36],avg:1}]],ai:1,an:['القائمة فيها 7 قيم (العدّ من صفر)','total بيبدأ من 0','حلقة بتلف على كل الخانات','زوّد قيمة الخانة i على total','قفلة الحلقة','اطبع المجموع'],
+   q:{q:'أول عنصر في المصفوفة رقمه كام؟',o:['1','0','-1'],a:1,w:'العدّ في البرمجة بيبدأ من صفر.'}},
+17:{anim:[['types',{vals:[{s:'1',t:'number'},{s:'"1"',t:'string'},{s:'[1,2]',t:'object'}]}]],ai:0,an:['typeof 500 → number','typeof نص → string','=== بتقارن القيمة والنوع، فالنتيجة false','Number("5") بتحوّل النص لرقم 5','String(10) بتحوّل الرقم لنص'],
+   q:{q:'1 === "1" نتيجتها؟',o:['true','false'],a:1,w:'القيمة شبه بعض بس النوع مختلف (رقم ونص).'}},
+18:{anim:[['htmlbuild',{steps:['<h1>Shopping List</h1>','<ul>','  <li>Tomato</li>','  <li>Onion</li>','  <li>Mushroom</li>','</ul>']}]],ai:2,an:['عنوان كبير h1','بداية قائمة بنقط ul','عنصر li: Tomato','عنصر li: Onion','عنصر li: Mushroom','عنصر li: Garlic','نهاية القائمة'],
+   q:{q:'أنهي وسم بيعمل قائمة مرقّمة؟',o:['<ul>','<ol>','<p>'],a:1,w:'ol = ordered list (قائمة مرتبة بأرقام)، و ul بنقط.',m:1}},
+19:{anim:[['cssbuild',{}]],ai:0,an:['اختار كل h1','لون الكلام أزرق','قفلة','اختار كل p','لونها أحمر','قفلة'],
+   q:{q:'إزاي تلوّن الخلفية؟',o:['color','background-color','font-size'],a:1,w:'background-color للخلفية، و color للكلام.',m:1}},
+20:{anim:[['htmlbuild',{steps:['<h1>How to Make Tomato Soup</h1>','<ol>','  <li>Boil water</li>','  <li>Add ingredients</li>','  <li>Adjust the seasoning</li>','</ol>']}]],ai:1,an:['العنوان','بداية قائمة مرقّمة','الخطوة 1','الخطوة 2','الخطوة 3','نهاية القائمة'],
+   q:{q:'الوصف البديل للصورة بنكتبه في:',o:['alt','src','class'],a:0,w:'alt بيظهر لو الصورة ماظهرتش وبيساعد المكفوفين.',m:1}},
+21:{anim:[['nested',{}],['scope',{open:'if (contest == 1) {',v:'reward',val:'30000',ok:'30000 codycoins GET',why:'لأن reward اتعمل جوا { } فبيتمسح أول ما الأقواس تقفل.'}]],ai:3,an:['الدرجة 90','المركز الأول','لو الدرجة 80 أو أكتر','اطبع نجحت','لو المركز الأول (جوا الأولى)','اطبع الكأس','قفلة الداخلية','قفلة الخارجية'],
+   q:{q:'متغير اتعمل جوا if. ينفع نستخدمه برّا if؟',o:['آه دايمًا','لأ، هيطلع خطأ','بس لو كان رقم'],a:1,w:'النطاق (scope): المتغير بيعيش جوا { } اللي اتعمل فيها بس.'}},
+22:{anim:[['loop',{n:5,text:'sit-up',ifAt:2,ifText:'running'}],['scope',{open:'for (let i = 0; i < 3; i++) {',v:'i',val:'0 → 1 → 2',ok:'0 ثم 1 ثم 2',why:'لأن i اتعرّف جوا ( ) بتاعة for فمبيتشافش برّاها.'}],['box',{name:'num',steps:[{code:'let num = 0;',val:0,say:'بدأنا بصفر.'},{code:'num += 5;',val:5,say:'+= معناها زوّد 5 (نفس num = num + 5).'},{code:'num += 5;',val:10,say:'زوّدنا 5 تاني.'}]}]],ai:2,an:['ابدأ العدّاد i من 0 وكمّل لحد 4','اطبع sit-up كل لفّة','لو i == 2 (اللفّة التالتة)','اطبع running','قفلة if','قفلة for'],
+   q:{q:'for (let i = 0; i < 5; i++) { if (i == 2) {...} } الـ if هتشتغل في أنهي لفّة؟',o:['التانية','التالتة','الخامسة'],a:1,w:'i بيبدأ من 0، فلما i == 2 تبقى اللفّة التالتة.'}}
+};
+
+/* ===== build page ===== */
+const toc=$('#toc'),box=$('#lessons');
+LESSONS.forEach(L=>{
+  const x=X[L.n]||{},lang=langOf(L);
+  const a=document.createElement('a');a.href='#l'+L.n;a.dataset.n=L.n;a.className=L.isnew?'new':'';a.innerHTML='<span class="n">'+L.n+'</span>'+L.name;toc.appendChild(a);
+  const s=document.createElement('section');s.className='lesson';s.id='l'+L.n;
+  const ai=x.ai||0,code=L.sol[ai].code,lines=code.split('\n');
+  s.innerHTML='<div class="head"><span class="num">'+L.n+'</span><h2>'+L.name+'</h2><span class="tag'+(L.review?' review':'')+(L.isnew?' newt':'')+'">'+(L.isnew?'جديد ✨ ':'')+L.tag+'</span></div>'+
+   '<p class="exp">'+L.exp+'</p><ul class="pts">'+L.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul>'+
+   '<div class="sec"><h3>🎬 شوف الفكرة بتتحرك <small>اضغط وجرّب</small></h3><div class="anims"></div></div>'+
+   '<div class="sec"><h3>🔍 الكود متشرح سطر سطر <small>دوس على أي سطر أو اضغط الزرار</small></h3><div class="panel"><div class="ann"></div><div style="margin-top:10px"><button class="btn alt play">▶ اشرحلي بالترتيب</button></div></div></div>'+
+   '<div class="sec"><h3>📚 أمثلة ومصادر الحل <small>ممكن تنقل أي مثال للصندوق وتجرّبه</small></h3><div class="exs"></div></div>'+
+   '<div class="sec"><h3>🧪 صندوق التجربة <small>'+(lang==='js'?'عدّل الكود واضغط شغّل':'عدّل الكود وشوف النتيجة فورًا')+'</small></h3><div class="panel sb"></div></div>'+
+   (x.q?'<div class="sec q"><h3>🎯 اختبر نفسك</h3><div class="panel qb"></div></div>':'')+
+   (L.note?'<div class="sec" style="color:var(--mut);font-size:14px">✅ '+L.note+'</div>':'')+
+   '<div class="fin"><label class="chk"><input type="checkbox"> خلّصت الفصل ده</label><a href="#top" style="color:var(--acc2);text-decoration:none">↑ للفهرس</a></div>';
+  box.appendChild(s);
+  // anims
+  const ah=$('.anims',s);(x.anim||[]).forEach(([k,cfg])=>{const d=document.createElement('div');d.className='panel';d.style.marginBottom='10px';ah.appendChild(d);cfg=Object.assign({code:code},cfg);ANIM[k](d,cfg)});
+  // annotated
+  const an=$('.ann',s);const rows=lines.map((ln,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<div class="c mono">'+(hl(ln,lang)||' ')+'</div><div class="t">'+((x.an&&x.an[i])||'')+'</div>';an.appendChild(r);return r});
+  rows.forEach(r=>r.onclick=()=>{rows.forEach(z=>z.classList.remove('on'));r.classList.add('on')});
+  $('.play',s).onclick=async()=>{for(const r of rows){rows.forEach(z=>z.classList.remove('on'));r.classList.add('on');await sleep(1300)}rows.forEach(z=>z.classList.remove('on'))};
+  // examples
+  const ex=$('.exs',s);L.sol.forEach((e,i)=>{const w=document.createElement('div');w.innerHTML='<div class="sol-label"><span>'+e.label+'</span><button class="btn alt">🧪 جرّبه في الصندوق</button></div><pre class="cb">'+hl(e.code,lang)+'</pre>';$('button',w).onclick=()=>{ta.value=e.code;ta.dispatchEvent(new Event('input'));if(lang==='js')run.click();ta.scrollIntoView({block:'center',behavior:'smooth'})};ex.appendChild(w)});
+  // sandbox
+  const sb=$('.sb',s);let start=L.sol[0].code;
+  if(L.n===19)start='<h1>Hello</h1>\n<p>أنا فقرة</p>\n<style>\nh1 { color: blue; }\np { color: red; }\n</style>';
+  if(L.n===18||L.n===20)start=L.n===18?L.sol[2].code:L.sol[2].code;
+  sb.innerHTML='<textarea class="code" spellcheck="false"></textarea><div style="margin-top:8px" class="row-flex"><button class="btn go run">'+(lang==='js'?'▶ شغّل':'▶ حدّث المعاينة')+'</button><button class="btn alt rst">↺ رجّع الكود الأصلي</button></div>'+(lang==='js'?'<div class="outbox">اضغط شغّل وشوف النتيجة هنا...</div>':'<iframe class="pv" sandbox=""></iframe>');
+  const ta=$('textarea',sb),run=$('.run',sb);ta.value=start;
+  ta.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const p=ta.selectionStart;ta.setRangeText('  ',p,ta.selectionEnd,'end')}};
+  const doRun=async()=>{if(lang==='js'){const o=await runJS(ta.value);$('.outbox',sb).textContent=o.length?o.join('\n'):'(مفيش حاجة اتطبعت)'}else{$('iframe',sb).srcdoc='<body style="font-family:sans-serif;padding:8px;color:#111">'+ta.value+'</body>'}};
+  run.onclick=doRun;$('.rst',sb).onclick=()=>{ta.value=start;doRun()};if(lang!=='js'){ta.oninput=doRun;doRun()}
+  // quiz
+  if(x.q){const qb=$('.qb',s),q=x.q;qb.innerHTML='<div style="font-weight:700;margin-bottom:6px">'+q.q+'</div>'+q.o.map((o,i)=>'<button class="opt'+(q.m?' mono':'')+'" data-i="'+i+'">'+esc(o)+'</button>').join('')+'<div class="why">'+q.w+'</div>';
+    qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.dataset.i===q.a){b.classList.add('right');$('.why',qb).style.display='block';confetti()}else b.classList.add('wrong')})}
+  // done
+  const cb=$('.chk input',s);cb.checked=!!ST[L.n];cb.onchange=()=>{ST[L.n]=cb.checked;save();if(cb.checked)confetti()};
+});
+upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.04});
+document.querySelectorAll('.lesson').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.lesson').forEach(el=>el.classList.add('vis')),1500);
+addEventListener('scroll',()=>$('#topBtn').classList.toggle('show',scrollY>500));
+for(let i=0;i<14;i++){const f=document.createElement('span');f.className='float';f.textContent=['{ }','let','for','if','=>','[ ]','i++','//','==','&&'][i%10];f.style.left=(Math.random()*95)+'%';f.style.bottom='-10px';f.style.animationDelay=(Math.random()*9)+'s';f.style.fontSize=(16+Math.random()*16)+'px';$('.hero').appendChild(f)}
+</script>
+</body>
+</html>
