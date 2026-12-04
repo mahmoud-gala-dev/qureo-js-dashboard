@@ -251,6 +251,17 @@ body.drawer-open .drawer{transform:none}
 .exitem .qt{flex:1;min-width:0}
 .exitem a{font-size:12.5px}
 
+
+/* inner scroll areas: keep every scrollbar dark and quiet */
+.dlist{overscroll-behavior:contain;scrollbar-gutter:stable}
+.dlist::-webkit-scrollbar{width:8px}
+.dlist::-webkit-scrollbar-track{background:transparent}
+.dlist::-webkit-scrollbar-thumb{background:#33456e;border:0;border-radius:8px}
+pre.cb,.ann .row .c,.term,.outbox,textarea.code,.exlist{overscroll-behavior:contain}
+pre.cb::-webkit-scrollbar,.ann .row .c::-webkit-scrollbar,.term::-webkit-scrollbar,textarea.code::-webkit-scrollbar{height:8px;width:8px}
+pre.cb::-webkit-scrollbar-track,.ann .row .c::-webkit-scrollbar-track,.term::-webkit-scrollbar-track,textarea.code::-webkit-scrollbar-track{background:#05070d}
+pre.cb::-webkit-scrollbar-thumb,.ann .row .c::-webkit-scrollbar-thumb,.term::-webkit-scrollbar-thumb,textarea.code::-webkit-scrollbar-thumb{background:#2b3a5e;border-radius:8px}
+
 /* ---------- responsive polish ---------- */
 @media(max-width:640px){
   .hero{padding:24px 14px 32px}
