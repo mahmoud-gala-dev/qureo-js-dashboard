@@ -2,8 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جافاسكريبت للمبتدئين: 22 فصل تفاعلي (Qureo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<meta name="description" content="كورس جافاسكريبت تفاعلي بالعربي: 22 فصل + امتحان نهائي، أمثلة من الواقع، وصندوق تجربة. يشتغل كتطبيق على الموبايل.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Qureo JS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>جافاسكريبت للمبتدئين: 22 فصل تفاعلي + امتحان (Qureo)</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0f1a;--bg2:#101728;--card:#141d33;--card2:#1a2440;--line:#263356;--txt:#e8ecf8;--mut:#9aa7c7;--acc:#7c5cff;--acc2:#22d3ee;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;--code:#0a0e18}
@@ -127,19 +136,225 @@ iframe.pv{width:100%;height:220px;border:1px solid var(--line);border-radius:12p
 footer{text-align:center;color:var(--mut);padding:30px 16px;border-top:1px solid var(--line);font-size:14px}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:60;animation:cf 1.8s ease-in forwards;pointer-events:none}
 @keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+/* ================= v2: app shell, mobile, teaching layers ================= */
+:root{--appbar:56px;--tabbar:62px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%}
+body{padding-top:calc(var(--appbar) + var(--sat));padding-bottom:calc(26px + var(--sab))}
+@media(max-width:900px){body{padding-bottom:calc(var(--tabbar) + var(--sab) + 22px)}}
+#bar{top:calc(var(--appbar) + var(--sat));z-index:61}
+.hero{padding-top:34px}
+.lesson{scroll-margin-top:calc(var(--appbar) + var(--sat) + 14px)}
+
+/* ---------- app bar ---------- */
+.appbar{position:fixed;inset:0 0 auto 0;height:calc(var(--appbar) + var(--sat));padding:var(--sat) 10px 0;display:flex;align-items:center;gap:8px;background:rgba(11,15,26,.86);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);z-index:60}
+.icon-btn{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:19px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:active{transform:scale(.94)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand .logo{width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-family:Cairo,sans-serif;font-weight:900;color:#fff;font-size:18px}
+.brand b{display:block;font-family:Cairo,sans-serif;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--mut);font-size:11.5px;line-height:1.2}
+.chip{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--acc2);font-family:Cairo,sans-serif;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 11px;cursor:pointer}
+.chip:active{transform:scale(.96)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(3,6,14,.62);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);z-index:80;opacity:0;pointer-events:none;transition:opacity .28s}
+body.drawer-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(88vw,350px);z-index:90;display:flex;flex-direction:column;background:linear-gradient(180deg,#121a2e,#0b0f1a 60%);border-inline-start:1px solid var(--line);box-shadow:-18px 0 50px rgba(0,0,0,.5);transform:translateX(104%);transition:transform .32s cubic-bezier(.4,0,.2,1);padding-top:var(--sat)}
+body.drawer-open .drawer{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 8px}
+.dtitle b{font-family:Cairo,sans-serif;font-size:17px;display:block}
+.dtitle small{color:var(--mut);font-size:12px}
+.dprog{padding:0 14px 10px}
+.dbar{height:8px;border-radius:999px;background:#0006;overflow:hidden;border:1px solid var(--line)}
+.dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--acc2));transition:width .4s}
+.dprog span{display:block;font-size:11.5px;color:var(--mut);margin-top:5px}
+.dsearch{margin:0 14px 8px;background:var(--code);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:9px 12px;font-family:'Tajawal',sans-serif;font-size:14px}
+.dsearch:focus{outline:2px solid var(--acc);border-color:transparent}
+.dlist{flex:1;overflow-y:auto;padding:4px 10px 10px;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch}
+.ditem{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;color:var(--mut);text-decoration:none;font-size:14.5px;border:1px solid transparent;transition:.18s}
+.ditem .n{width:30px;height:30px;flex:none;border-radius:9px;background:var(--card2);color:var(--acc2);display:grid;place-items:center;font-weight:700;font-size:12.5px;font-family:Cairo,sans-serif}
+.ditem .em{font-size:17px;flex:none;width:20px;text-align:center}
+.ditem .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ditem.done .n{background:var(--good);color:#04281c}
+.ditem.active{background:#7c5cff22;border-color:var(--acc);color:#fff}
+.ditem .tk{color:var(--good);font-size:14px}
+.dfoot{padding:10px 14px calc(14px + var(--sab));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.dfoot .btn{width:100%;justify-content:center}
+
+/* ---------- bottom tabs ---------- */
+.tabbar{position:fixed;inset:auto 0 0 0;height:calc(var(--tabbar) + var(--sab));padding-bottom:var(--sab);display:none;grid-template-columns:repeat(4,1fr);background:rgba(11,15,26,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:60}
+@media(max-width:900px){.tabbar{display:grid}}
+.tab{background:none;border:0;color:var(--mut);font-family:'Cairo',sans-serif;font-size:11.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;cursor:pointer;transition:.2s}
+.tab i{font-size:19px;font-style:normal;line-height:1}
+.tab.on{color:var(--acc2)}
+.tab:active{transform:scale(.95)}
+
+/* ---------- lesson teaching layers ---------- */
+.emoji-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 12px;margin-bottom:14px;border-radius:18px;border:1px dashed var(--line);background:radial-gradient(440px 150px at 50% -10%,rgba(124,92,255,.38),transparent 72%),linear-gradient(180deg,#18234300,#0e152600)}
+.emoji-hero .em{font-size:clamp(38px,11vw,56px);line-height:1.15;letter-spacing:6px;filter:drop-shadow(0 8px 20px rgba(124,92,255,.45))}
+.emoji-hero .em span{display:inline-block;animation:emPop .7s backwards,emFloat 4s ease-in-out infinite}
+.emoji-hero .cap{font-size:13px;color:var(--mut);text-align:center}
+@keyframes emPop{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes emFloat{50%{transform:translateY(-7px)}}
+.plain{background:linear-gradient(135deg,#141d33,#1b2645);border:1px solid var(--line);border-inline-start:4px solid var(--acc2);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:17px}
+.plain h4{font-family:Cairo,sans-serif;font-size:13.5px;color:var(--acc2);margin-bottom:5px;letter-spacing:.3px}
+.plain b{color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.word{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 11px;font-size:13.5px;color:var(--mut);max-width:100%}
+.word b{color:var(--warn);font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:embed;display:inline-block;margin-inline-end:4px}
+.warnbox{display:flex;gap:8px;background:#fbbf2412;border:1px dashed var(--warn);border-radius:12px;padding:10px 12px;font-size:15px;margin:12px 0;color:#ffe6ad}
+.real{background:linear-gradient(160deg,#0f2621,#101b2c);border:1px solid #2b4a41;border-radius:16px;padding:14px;margin:14px 0}
+.real h4{font-family:Cairo,sans-serif;font-size:14px;color:#6ee7b7;margin-bottom:6px}
+.real p{font-size:15.5px;color:#cfe6de;margin-bottom:8px}
+.real .btn{margin-top:8px;font-size:13px;padding:5px 13px}
+
+/* ---------- exam ---------- */
+.exhero{text-align:center;padding:8px 4px 2px}
+.exhero .big{font-size:clamp(40px,13vw,60px);line-height:1.1}
+.exhero h2{font-size:clamp(21px,5.6vw,27px);margin:6px 0 4px}
+.exhero p{color:var(--mut);font-size:15.5px;max-width:560px;margin:0 auto}
+.exmeta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.exmeta span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--mut)}
+.exmeta b{color:var(--acc2)}
+.exrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.exbar{height:9px;border-radius:999px;background:#0006;border:1px solid var(--line);overflow:hidden;margin:10px 0 14px}
+.exbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.exq{font-size:18.5px;font-weight:700;margin-bottom:10px;line-height:1.7}
+.exq .lbl{display:inline-block;font-family:Cairo,sans-serif;font-size:11.5px;font-weight:700;color:var(--acc2);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.exfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.score{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 4px}
+.score .ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--good) 0deg,var(--good) 0deg,#0006 0deg);position:relative}
+.score .ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg2)}
+.score .ring span{position:relative;z-index:1;font-family:Cairo,sans-serif;font-weight:900;font-size:26px}
+.score .ring span small{display:block;font-size:12px;color:var(--mut);font-weight:400;text-align:center}
+.exlist{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.exitem{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
+.exitem a{color:var(--acc2);text-decoration:none;white-space:nowrap;font-size:13px}
+
+/* emoji glyph stacks (system fonts first, webfont only as a fallback) */
+.emoji-hero .em,.tab i,.ditem .em,.exhero .big{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Twemoji Mozilla',sans-serif}
+
+/* exam options reuse the quiz look */
+.exopts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.exopts .opt{display:block;width:100%;text-align:right;background:var(--code);color:var(--txt);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15.5px;cursor:pointer;transition:.2s;font-family:'Tajawal',sans-serif;margin:0}
+.exopts .opt:hover{border-color:var(--acc)}
+.exopts .opt.mono{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left}
+.exopts .opt.right{border-color:var(--good);background:#34d39922}
+.exopts .opt.wrong{border-color:var(--bad);background:#fb718522;animation:shake .15s 4}
+.exitem .cn{color:var(--acc2);font-family:Cairo,sans-serif;font-size:13px;font-weight:700;white-space:nowrap}
+.exitem .qt{flex:1;min-width:0}
+.exitem a{font-size:12.5px}
+
+/* ---------- responsive polish ---------- */
+@media(max-width:640px){
+  .hero{padding:24px 14px 32px}
+  .hero h1{font-size:clamp(23px,7.4vw,31px)}
+  .hero p{font-size:15.5px}
+  .wrap{padding:16px 12px 56px}
+  .toc{padding:14px;border-radius:16px}
+  .toc .grid{grid-template-columns:1fr 1fr;gap:6px}
+  .toc a{font-size:12.5px;padding:6px 8px}
+  .toc a .n{width:24px;height:24px;font-size:11.5px;border-radius:7px}
+  .lesson{padding:15px 13px;border-radius:18px;margin-bottom:20px}
+  .head{gap:8px}
+  .head .num{width:40px;height:40px;border-radius:12px;font-size:18px}
+  .head h2{font-size:19px}
+  .tag{font-size:11px}
+  .exp{font-size:16.5px}
+  .plain{font-size:16px}
+  .pts li{font-size:14.5px}
+  pre.cb{font-size:13px}
+  .sec>h3{font-size:15.5px}
+  .sec>h3 small{display:none}
+  .panel{padding:12px;border-radius:14px}
+  .stat{padding:8px 14px;min-width:86px}
+  .stat b{font-size:20px}
+  .stat span{font-size:11.5px}
+  .vbox{width:96px;height:76px;font-size:26px}
+  .cell{width:54px;height:54px;font-size:16px}
+  .mach{width:126px;height:96px;font-size:13px}
+  textarea.code{min-height:130px;font-size:14px}
+  .exq{font-size:17px}
+  .exhero h2{font-size:21px}
+  .top-btn{bottom:calc(var(--tabbar) + var(--sab) + 14px);left:12px}
+  .dfoot .btn{font-size:14px}
+}
+@media(max-width:360px){
+  .toc .grid{grid-template-columns:1fr}
+  .brand small{display:none}
+}
+@media(min-width:1100px){
+  .appbar{padding-inline:20px}
+  .brand b{font-size:15.5px}
+}
+/* ripple + touch feel */
+button.btn,button.opt,.tab,.icon-btn,.chip,.ditem{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:rip .55s linear;background:rgba(255,255,255,.32);pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+button.opt{min-height:46px}
+button.btn{min-height:40px}
+/* ios install hint sheet */
+.sheet{position:fixed;inset:auto 0 0 0;z-index:95;background:#121a2e;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + var(--sab));box-shadow:0 -18px 50px rgba(0,0,0,.55);transform:translateY(110%);transition:transform .3s;font-size:15px}
+.sheet.show{transform:none}
+.sheet h4{font-family:Cairo,sans-serif;font-size:16px;margin-bottom:8px}
+.sheet ol{margin:8px 18px 12px 0;padding-inline-start:16px;color:var(--mut);line-height:2}
+.sheet .btn{width:100%}
+
 </style>
 </head>
 <body>
+<header class="appbar">
+  <button class="icon-btn" id="menuBtn" aria-label="افتح الفهرس">☰</button>
+  <div class="brand"><span class="logo">Q</span><div><b>كورس جافاسكريبت</b><small id="brandSub">22 فصل + امتحان نهائي</small></div></div>
+  <button class="chip" id="progChip" aria-label="تقدّمك"><span id="chipTxt">0/22</span></button>
+  <button class="icon-btn" id="installBtn" hidden aria-label="ثبّت التطبيق">⬇️</button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="فهرس الفصول">
+  <div class="dhead">
+    <div class="dtitle"><b>الفهرس</b><small>كل فصل لوحده، دوس وروح</small></div>
+    <button class="icon-btn" id="closeDrawer" aria-label="اقفل الفهرس">✕</button>
+  </div>
+  <div class="dprog"><div class="dbar"><i id="dbarFill"></i></div><span id="dprogTxt">0 من 22 فصل خلصت</span></div>
+  <input class="dsearch" id="dsearch" type="search" placeholder="دوّر على فصل… (مثال: دوال، مصفوفة)" />
+  <nav class="dlist" id="dlist"></nav>
+  <div class="dfoot">
+    <button class="btn go" id="installBtn2">📲 ثبّت التطبيق على موبايلك</button>
+    <button class="btn alt" id="resetBtn">↺ صفّر التقدّم</button>
+  </div>
+</aside>
+
+<nav class="tabbar" aria-label="تنقل سريع">
+  <button class="tab on" data-tab="lessons"><i>📚</i>الفصول</button>
+  <button class="tab" data-tab="toc"><i>🗂️</i>الفهرس</button>
+  <button class="tab" data-tab="exam"><i>🏆</i>الامتحان</button>
+  <button class="tab" data-tab="install"><i>📲</i>تثبيت</button>
+</nav>
+
+<div class="sheet" id="iosSheet">
+  <h4>📲 ثبّت الكورس كتطبيق</h4>
+  <p style="color:var(--mut)">على الآيفون أو الآيباد:</p>
+  <ol>
+    <li>افتح اللينك في <b>Safari</b></li>
+    <li>دوس على زرار <b>المشاركة</b> (المربع اللي فيه سهم)</li>
+    <li>اختار <b>إضافة إلى الشاشة الرئيسية</b></li>
+  </ol>
+  <button class="btn alt" id="iosClose">تمام</button>
+</div>
+
 <div id="bar"><i></i></div>
 <header class="hero" id="top">
-  <span class="badge">Qureo • كورس جافاسكريبت</span>
+  <span class="badge">Qureo • كورس جافاسكريبت • نسخة التطبيق</span>
   <h1>جافاسكريبت من الصفر: 22 فصل تفاعلي</h1>
-  <p>كل فصل فيه شرح بالبلدي، حركة بتوريك الفكرة، كود متشرح سطر سطر، وصندوق تجرّب فيه بإيدك. مفيش حاجة تتحفظ، جرّب واضغط واتعلم.</p>
+  <p>كل فصل فيه شرح بالبلدي، مثال من الواقع، حركة بتوريك الفكرة، كود متشرح سطر سطر، وصندوق تجرّب فيه بإيدك. وفي الآخر امتحان شامل. تقدر تثبّته كتطبيق على موبايلك ويشتغل من غير نت.</p>
   <div class="stats">
     <div class="stat"><b>22</b><span>فصل</span></div>
     <div class="stat"><b>22</b><span>رسمة متحركة</span></div>
     <div class="stat"><b>70+</b><span>مثال تجرّبه</span></div>
     <div class="stat"><b id="doneCnt">0</b><span>فصل خلّصته</span></div>
+    <div class="stat"><b>37</b><span>سؤال امتحان</span></div>
   </div>
 </header>
 <div class="wrap">
@@ -314,6 +529,173 @@ const X={
    q:{q:'for (let i = 0; i < 5; i++) { if (i == 2) {...} } الـ if هتشتغل في أنهي لفّة؟',o:['التانية','التالتة','الخامسة'],a:1,w:'i بيبدأ من 0، فلما i == 2 تبقى اللفّة التالتة.'}}
 };
 
+/* ================= v2: teaching layers per chapter ================= */
+const V2={
+1:{em:["👋","💻","🖨️"],cap:"أول أمر هتقوله للكمبيوتر: اطبع",
+ plain:"تخيّل الكمبيوتر موظف جديد قاعد جنبك، بيفهم الأوامر اللي اتعلمها بس. الأمر <b>console.log</b> معناه: اطبع اللي بين القوسين على الشاشة. اللي عايزه يتطبع لازم يكون بين علامتين تنصيص، وأي سطر يبدأ بـ <b>//</b> هو كلام لنفسك والكمبيوتر مش بيقراه.",
+ real:{t:"شاشة المطبخ في مطعم",s:"الكاشير بيسجّل أوردر، فيظهر على شاشة المطبخ كسطر جديد. كل أوردر بيطبع سطر. ده بالظبط شغل console.log: سطر لكل حاجة تحصل.",c:`console.log("Order #12: 2 pizza + 1 cola");\nconsole.log("Order #13: 1 burger");`},
+ warn:"لو نسيت علامات التنصيص، الكمبيوتر بيفتكر الكلام اسم متغير ويطلعلك خطأ. النص دايمًا بين علامتين تنصيص.",
+ words:[["console.log","الأمر اللي بيطبع على الشاشة"],["string","نص بين علامتين تنصيص"],["//","تعليق: الكمبيوتر بيتجاهله"]]},
+
+2:{em:["🧮","➕","🧾"],cap:"الرقم بيتحسب، والنص بيتطبع زي ما هو",
+ plain:"الكمبيوتر بيفرّق بين الرقم والكلام. <b>5</b> رقم، و<b>\"5\"</b> بين تنصيص نص. الرقم بيدخل في الحساب، والنص بيتطبع زي ما هو. ولما تلزق نص مع حساب، حط الحساب بين قوسين عشان يتحسب الأول.",
+ real:{t:"فاتورة كافيه",s:"الفاتورة بتتحسب بالضرب والجمع، وبعدين النتيجة بتتلزق في جملة تطلع للعميل. لو نسيت الأقواس، الكمبيوتر هيلزق الأرقام كأنها كلام.",c:`let price = 45;\nconsole.log("2 coffee + 1 cake = " + (price * 2 + 60) + " EGP");`},
+ warn:"console.log(\"5\" + 5) بيطبع 55 مش 10، لأن اللي بين تنصيص نص فبيتلزق.",
+ words:[["number","رقم من غير تنصيص"],["operator","علامة حساب زي + و *"],["+","بتجمع الأرقام وبتلزق النصوص"]]},
+
+3:{em:["📦","🏷️","🔢"],cap:"المتغير = علبة ليها اسم",
+ plain:"المتغير علبة بتديلها اسم، وبتحط جواها رقم أو كلام. <b>let</b> بتعمل العلبة، و<b>=</b> بتحط القيمة. وأهم حاجة: القيمة الجديدة بتاخد مكان القديمة، مش بتتجمع لوحدها.",
+ real:{t:"رصيد محفظة في تطبيق",s:"الرصيد بيتخصم منه لما تشتري، وبيزيد لما تحوّل فلوس. المبرمج بيعمل متغير اسمه wallet وبيعدّل عليه طول اليوم.",c:`let wallet = 500;\nwallet = wallet - 120;\nwallet = wallet + 300;\nconsole.log(wallet); // 680`},
+ warn:"لو كتبت let تاني بنفس الاسم في نفس المكان هيطلعلك خطأ. العلبة بتتعمل مرة واحدة، وبعدها بتغيّر اللي جواها بس.",
+ words:[["let","بتعمل متغير جديد"],["=","بتحط قيمة (مش مقارنة)"],["value","القيمة اللي جوا العلبة"]]},
+
+4:{em:["🧠","✅","📋"],cap:"نلمّ اللي فات في 3 سطور",
+ plain:"المراجعة مش امتحان صعب، هي بس ترتيب اللي اتعلمته. لو عرفت تطبع، وتحسب، وتحط قيمة في متغير، تبقى عدّيت أول تلات فصول.",
+ real:{t:"تقرير مبيعات آخر اليوم",s:"المحل بيجمع مبيعات الصبح على مبيعات العصر، وبيطبع الإجمالي في سطر واحد للكاشير.",c:`let morning = 1200;\nlet evening = 800;\nlet total = morning + evening;\nconsole.log("Today sales: " + total + " EGP");`},
+ words:[["review","مراجعة: نفس الأفكار بشكل أسرع"],["total","المتغير اللي بنجمع فيه"]]},
+
+5:{em:["🚦","🎟️","🎬"],cap:"لو الشرط صح… نفّذ",
+ plain:"if معناها «لو». بتحط شرط بين قوسين، ولو الشرط صح الكمبيوتر بينفّذ اللي بين الأقواس المعكوفة { }. لو الشرط غلط، بيتخطاهم ويكمّل عادي، ومفيش أي رسالة خطأ.",
+ real:{t:"بوابة سينما",s:"الموظف بيبص على السن: لو أقل من 16، ممنوع يدخل الفيلم. شرط واحد، وقرار واحد.",c:`let age = 14;\nif (age < 16) {\n  console.log("No entry");\n}`},
+ warn:"علامة = بتحط قيمة، و == بتقارن. لو كتبت if (age = 16) مش هتقارن، ده غلط شائع جدًا.",
+ words:[["if","لو الشرط صح نفّذ"],["==","بتقارن: هل القيمتين زي بعض؟"],["{ }","الأقواس اللي فيها الشغل"]]},
+
+6:{em:["🔀","🚪","✅"],cap:"طريقين: واحد بس هيتنفّذ",
+ plain:"else معناها «وإلا». يعني عندك طريقين: لو الشرط صح خد الأول، ولو غلط خد التاني. واحد منهم دايمًا هيتنفّذ، مش ممكن الاتنين ولا ولا واحد.",
+ real:{t:"تسجيل دخول",s:"لو كلمة السر صح ادخل، وإلا اطبع رسالة خطأ. أي تطبيق في الدنيا فيه الشرط ده.",c:`let passwordOk = false;\nif (passwordOk) {\n  console.log("Welcome back");\n} else {\n  console.log("Wrong password");\n}`},
+ words:[["else","وإلا: الخطة البديلة"],["<=","أصغر من أو يساوي"],[">=","أكبر من أو يساوي"]]},
+
+7:{em:["🥇","🥈","🥉"],cap:"سلسلة احتمالات، من فوق لتحت",
+ plain:"لو عندك أكتر من احتمال، بتحط <b>else if</b> بينهم. الكمبيوتر بيجرب من الأول، وأول شرط يطلع صح بينفّذه ويقف. عشان كده الترتيب مهم جدًا.",
+ real:{t:"شحن مجاني في متجر",s:"لو السلة 500 جنيه أو أكتر يبقى شحن مجاني، وإلا لو 300 يبقى نص الثمن، وإلا الشحن كامل.",c:`let cart = 420;\nif (cart >= 500) {\n  console.log("Free shipping");\n} else if (cart >= 300) {\n  console.log("Half shipping");\n} else {\n  console.log("Full shipping");\n}`},
+ warn:"لو حطيت الشرط الواسع (cart >= 300) قبل الضيق (cart >= 500)، حالة الـ 500 هتقع في الأول ومش هتوصل للتاني.",
+ words:[["else if","احتمال تاني بعد الأول"],["order","الترتيب: الكمبيوتر بيقف عند أول صح"]]},
+
+8:{em:["🧾","⭐","🧩"],cap:"الشروط في ميزان واحد",
+ plain:"أي قرار في أي تطبيق هو سلسلة شروط. لو رتبتها من الأضيق للأوسع، هتشتغل صح. راجع كده: == و <= و >= و if / else if / else.",
+ real:{t:"نظام خصومات متجر",s:"خصم 20% لأعضاء VIP، و10% لأي حد اشترى قبل كده، وغير كده السعر العادي.",c:`let vip = false;\nlet boughtBefore = true;\nif (vip) {\n  console.log("20% off");\n} else if (boughtBefore) {\n  console.log("10% off");\n} else {\n  console.log("Retail price");\n}`},
+ words:[["discount","خصم"],["condition","شرط"]]},
+
+9:{em:["🤝","⚖️","🔑"],cap:"شرطين مع بعض، ولا واحد يكفي",
+ plain:"<b>&&</b> معناها «و»: لازم الاتنين صح. <b>||</b> معناها «أو»: كفاية واحد. زي ما تقول: محتاج فلوس وكارت (الاتنين)، أو محتاج كاش أو كارت (واحد يكفي).",
+ real:{t:"كود خصم بشروط",s:"كود الخصم بيشتغل لو الطلب 300 جنيه أو أكتر وكمان العميل مشترك في النشرة. شرطين مع بعض.",c:`let total = 350;\nlet subscribed = true;\nif (total >= 300 && subscribed) {\n  console.log("Coupon applied: 15% off");\n} else {\n  console.log("Coupon not valid");\n}`},
+ warn:"&& أقوى من || في الترتيب. لو خلطت الاتنين، حط أقواس توضّح اللي انت قصده.",
+ words:[["&&","و: الاتنين لازم"],["||","أو: واحد يكفي"],["boolean","قيمة true أو false"]]},
+
+10:{em:["🔁","🎫","🔢"],cap:"اكتب مرة، يتنفّذ عشر مرات",
+ plain:"الحلقة <b>for</b> بتخليك تكرر نفس السطر كذا مرة من غير ما تكتبه. جواها تلات حاجات: البداية (i = 0)، والشرط (i < 10)، والزيادة (i++). طالما الشرط صح، الحلقة بتلف.",
+ real:{t:"طباعة 10 كروت عضوية",s:"بدل ما تكتب سطر الطباعة 10 مرات، الحلقة بتعملهالك، وكل كارت بياخد رقم مختلف.",c:`for (let i = 1; i <= 10; i++) {\n  console.log("Member card #" + i);\n}`},
+ warn:"لو نسيت i++ الحلقة مش هتخلص والبرنامج هيقف. صندوق التجربة هنا بيوقفها بعد ثانية ونص ويقولك.",
+ words:[["for","حلقة تكرار"],["i++","زوّد واحد"],["iteration","لفّة واحدة من الحلقة"]]},
+
+11:{em:["📅","🔔","🔁"],cap:"شرط + تكرار = شغل حقيقي",
+ plain:"معظم الشغل في البرمجة: كرر على قائمة، وافحص شرط في كل عنصر. لو عرفت تعمل ده، تقدر تعمل تقارير وتنبيهات كاملة.",
+ real:{t:"تنبيه للمشتركين",s:"لف على كل المشتركين، وابعت تنبيه لللي اشتراكهم قرب يخلص بس.",c:`for (let i = 0; i < 5; i++) {\n  let daysLeft = 3 + i;\n  if (daysLeft <= 5) {\n    console.log("Reminder for user " + i);\n  }\n}`},
+ words:[["loop","حلقة"],["filter","تختار جزء من القائمة بشرط"]]},
+
+12:{em:["⚙️","🏭","📐"],cap:"ماكينة: تدّيها حاجة، ترجّعلك ناتج",
+ plain:"الدالة زي ماكينة في مصنع: بتحط فيها المادة الخام (المدخل)، وبتطلعلك منتج (الناتج). بتكتبها مرة، وبتستخدمها مية مرة. <b>return</b> هي اللي بتسلّم الناتج.",
+ real:{t:"حساب الضريبة",s:"كل فاتورة في المتجر بتحتاج ضريبة 14%. بدل ما تكتب الحساب كل مرة، بتعمل دالة وتناديها.",c:`function vat(price) {\n  return price * 0.14;\n}\nconsole.log(vat(200)); // 28`},
+ warn:"لو نسيت return، الدالة بترجّع لاشيء (undefined) والنتيجة تطلع غلط.",
+ words:[["function","تعريف الدالة"],["return","ترجّع الناتج"],["argument","القيمة اللي بتدخل الدالة"]]},
+
+13:{em:["🎲","🤖","🎰"],cap:"مدخلين، ودوال عشوائية",
+ plain:"الدالة ممكن تاخد أكتر من مدخل، وبينهم فاصلة. وفي دوال جاهزة في اللغة زي Math.round للتقريب و Math.random للحظ. الحظ في البرمجة = رقم عشوائي.",
+ real:{t:"كوبون حظ",s:"التطبيق بيديك كوبون عشوائي: لو الرقم طلع كبير يبقى خصم كبير، وإلا خصم صغير.",c:`let luck = Math.random();\nif (luck >= 0.7) {\n  console.log("30% coupon");\n} else {\n  console.log("5% coupon");\n}`},
+ words:[["Math.random","رقم عشوائي بين 0 و1"],["Math.floor","تقرّب لتحت"],["parameter","اسم المدخل في تعريف الدالة"]]},
+
+14:{em:["🧪","📐","🧾"],cap:"الدوال + الجاهزة = آلة حساب",
+ plain:"أي تطبيق بيقسّم فاتورة أو بيقرّب سعر أو بيجيب أكبر رقم، بيستخدم الحاجات دي. راجع: تعريف دالة، return، و Math.",
+ real:{t:"تقسيم الفاتورة بين الأصدقاء",s:"الفاتورة بتتقسم على عدد الناس، والناتج بيتقرّب لخانتين عشريين عشان يبقى واقعي.",c:`function split(total, people) {\n  return Math.round((total / people) * 100) / 100;\n}\nconsole.log(split(340, 3)); // 113.33`},
+ words:[["Math.round","تقرّب لأقرب صحيح"],["Math.max / Math.min","الأكبر والأصغر"]]},
+
+15:{em:["🏷️","🔢","🔄"],cap:"النص مش رقم، حتى لو شبهه",
+ plain:"قيمة زي \"500\" بين تنصيص هي نص، مش رقم. عشان كده لو جمعتها على رقم بتتلزق مش بتتحسب. <b>typeof</b> بيقولك النوع، و<b>Number()</b> بتحوّل النص لرقم.",
+ real:{t:"بيانات من فورم على موقع",s:"أي حاجة المستخدم بيكتبها في خانة بتوصلك نص، حتى لو كتب رقم. لو مش هتحوّلها لرقم، الجمع هيطلع غلط. ده أكتر خطأ بيتكرر في الويب.",c:`let qtyFromForm = "3";\nlet price = 50;\nconsole.log(qtyFromForm + price);         // "350" ملزوقة\nconsole.log(Number(qtyFromForm) * price); // 150 صح`},
+ warn:"الخانة اللي بتقرا منها رقم من الشاشة بترجع نص. دايمًا اعمل Number() قبل الحساب.",
+ words:[["typeof","بيقولك نوع القيمة"],["Number()","نص → رقم"],["String()","رقم → نص"]]},
+
+16:{em:["🛒","📋","🔢"],cap:"قائمة كاملة في متغير واحد",
+ plain:"المصفوفة زي قائمة مشتريات: كذا قيمة ورا بعض بين أقواس مربعة. كل قيمة ليها رقم مكانها، وأول مكان رقمه <b>صفر</b> مش واحد. ولو عايز تعدّهم كلهم، استخدم حلقة for.",
+ real:{t:"سلة مشتريات",s:"السلة قائمة أسعار، والمجموع بيتحسب بحلقة على كل صنف. نفس الفكرة في قائمة درجات أو خطوات يومية.",c:`let cart = [25, 40, 15, 60];\nlet total = 0;\nfor (let i = 0; i < cart.length; i++) {\n  total = total + cart[i];\n}\nconsole.log(total); // 140`},
+ warn:"لو طلبت cart[4] في مصفوفة فيها 4 عناصر، هتطلع undefined لأن آخر مكان رقمه 3.",
+ words:[["array","مصفوفة: قائمة قيم"],["index","رقم المكان، بيبدأ من 0"],["length","عدد العناصر"]]},
+
+17:{em:["📊","🔍","🧮"],cap:"متوسط التقييمات في سطرين",
+ plain:"لو عندك تقييمات كتير في مصفوفة، متوسطها = المجموع ÷ العدد. وافتكر إن === بتقارن النوع كمان، عشان كده 1 === \"1\" غلط.",
+ real:{t:"متوسط تقييمات منتج",s:"الموقع بيجمع النجوم كلها ويقسم على عددها، ويطلعلك المتوسط اللي بتشوفه جنب المنتج.",c:`let stars = [5, 4, 5, 3, 4];\nlet sum = 0;\nfor (let i = 0; i < stars.length; i++) {\n  sum = sum + stars[i];\n}\nconsole.log(sum / stars.length); // 4.2`},
+ words:[["===","مقارنة القيمة والنوع مع بعض"],["average","المتوسط"]]},
+
+18:{em:["🏗️","🌐","🧱"],cap:"الوسوم = هيكل الصفحة",
+ plain:"HTML هي لغة البناء. كل حاجة في الصفحة ليها وسم: عنوان، فقرة، قائمة، صورة. الوسم ليه بداية ونهاية، والنهاية فيها /. المتصفح بيقرا الوسوم ويرسم الصفحة.",
+ real:{t:"صفحة منتج في متجر",s:"أي صفحة منتج: اسم المنتج (h1)، وصف (p)، مميزات في قائمة (ul و li)، وصورة (img). الوسوم دي بتخلي الصفحة مفهومة للمتصفح ولجوجل ولقارئ الشاشة.",c:`<h1>Coffee Maker</h1>\n<p>Makes 2 cups in 3 minutes.</p>\n<ul>\n  <li>Timer</li>\n  <li>Auto stop</li>\n</ul>\n<img src="coffee.jpg" alt="Coffee maker on a kitchen counter">`},
+ warn:"لو نسيت تقفل وسم (مثلاً ul/)، المتصفح بيحاول يصلّح لوحده، لكن الترتيب بيبوظ. اقفل كل وسم فتحته.",
+ words:[["tag","وسم زي h1 أو p"],["attribute","خاصية جوا الوسم زي src"],["alt","وصف الصورة لو مش ظهرت"]]},
+
+19:{em:["🎨","🖌️","🌈"],cap:"نفس الصفحة، شكل تاني خالص",
+ plain:"CSS هي لغة التجميل. بتختار العنصر (بالوسم أو بالكلاس) وبتكتب الخاصية والقيمة. الكلاس بنكتبه في HTML بـ class، وبننده عليه في CSS بنقطة قبل الاسم.",
+ real:{t:"هوية المتجر",s:"لما المتجر يغيّر ألوانه، المبرمج بيغيّر ملف CSS واحد، وكل الصفحات بتتغير مع بعض. عشان كده بنستخدم كلاس، مش ألوان مكتوبة في كل سطر.",c:`.price {\n  color: #16a34a;\n  font-weight: bold;\n  font-size: 22px;\n}`},
+ warn:"كلاس .price مش زي #price. النقطة للكلاس، والهاش للـ id. لو خلطت بينهم، التنسيق مش هيتطبق.",
+ words:[["class","اسم بتعيد استخدامه على عناصر كتير"],["property","الخاصية زي color"],["selector","اللي بتختاره عشان تلوّنه"]]},
+
+20:{em:["🧩","🎓","🏁"],cap:"صفحة كاملة: هيكل + شكل",
+ plain:"HTML بيبني، وCSS بتجمّل. أي صفحة في الدنيا الاتنين مع بعض. راجع الوسوم الأساسية والألوان والكلاسات، وبعدها الاختبار.",
+ real:{t:"صفحة بروفايل بسيطة",s:"اسمك عنوان، نبذة فقرة، مهاراتك قائمة، وألوانك في CSS. ده أصغر موقع شخصي ممكن تعمله.",c:`<h1>Mahmoud</h1>\n<p>Learning JavaScript step by step.</p>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>\n<style>\nh1 { color: #7c5cff; }\nli { font-weight: bold; }\n</style>`},
+ words:[["structure","الهيكل: HTML"],["style","الشكل: CSS"]]},
+
+21:{em:["🔐","🪆","🧭"],cap:"شرط جوا شرط، ومتغير بيعيش في مكانه",
+ plain:"أي متغير بتعمله جوا الأقواس { } بيعيش جواها بس. أول ما الأقواس تقفل، المتغير بيختفي. والـ if اللي جوا if مش بتتفحص أصلاً إلا لو الأولى اتحققت. ده اسمه النطاق (scope).",
+ real:{t:"صلاحيات لوحة تحكم",s:"لو المستخدم مسجل دخول، وبعدين لو هو أدمن، يظهرله زرار الحذف. الشرط التاني مش بيتفحص أصلاً لو الأول غلط.",c:`let loggedIn = true;\nlet isAdmin = false;\nif (loggedIn) {\n  console.log("Welcome");\n  if (isAdmin) {\n    console.log("Delete button shown");\n  }\n}`},
+ warn:"لو حاولت تطبع متغير اتعمل جوا if من برّاها، هتطلعلك ReferenceError. ده مش خطأ في الكود، ده النطاق شغال صح.",
+ words:[["scope","النطاق: مكان عيش المتغير"],["nested","متداخل: if جوا if"],["ReferenceError","خطأ: المتغير مش موجود هنا"]]},
+
+22:{em:["🔁","📦","📊"],cap:"الحلقة + شرط = جدول كامل",
+ plain:"الحلقة for بتلف، وi هو العدّاد. جوا الحلقة ممكن تحط if عشان حاجة تحصل في لفّة معينة بس. وi مش بيتشاف برّا الحلقة، لأنه اتعمل جوا الأقواس.",
+ real:{t:"جدول حصص الأسبوع",s:"لف على 5 أيام، وفي يوم معين (مثلاً التالت) ضيف حصة الرياضة. ده اللي بيعمله أي تطبيق تقويم.",c:`for (let i = 0; i < 5; i++) {\n  console.log("Day " + (i + 1) + ": study");\n  if (i == 2) {\n    console.log("Day 3: sports too");\n  }\n}`},
+ words:[["counter","العدّاد i"],["+=","زوّد القيمة: i += 3 زي i = i + 3"],["break","توقف عن اللف (هنشوفها بعدين)"]]}
+};
+
+/* ================= final exam: 33 questions on all 22 chapters ================= */
+const EXAM=[
+{n:1,q:"إيه وظيفة console.log؟",o:["بتطبع اللي جواها على الشاشة","بتحفظ القيمة في الملف","بتقفل البرنامج"],a:0,w:"console.log بتطبع اللي بين القوسين في الكونسول."},
+{n:1,q:"إيه اللي بيعمله // في أول السطر؟",o:["بيخلي السطر يتنفذ مرتين","بيعمل تعليق والكمبيوتر بيتجاهله","بيمسح السطر"],a:1,w:"// تعليق: كلام لنفسك، الكمبيوتر مش بيقراه."},
+{n:2,q:"console.log(\"2+2\") هتطبع إيه؟",o:["4","2+2","خطأ"],a:1,w:"بين تنصيص يعني نص، فبتتطبع زي ما هي."},
+{n:2,q:"console.log(2+2) هتطبع إيه؟",o:["4","2+2","22"],a:0,w:"من غير تنصيص يبقى حساب، والنتيجة 4."},
+{n:3,q:"let score = 10; score = score + 5; قيمة score بقت؟",o:["5","10","15"],a:2,w:"القيمة الجديدة بتاخد مكان القديمة: 10 + 5 = 15."},
+{n:3,q:"إيه اللي بيعمل متغير جديد؟",o:["let name = \"Ali\";","name + 1;","console.log(name);"],a:0,w:"let هي الكلمة اللي بتعمل المتغير."},
+{n:5,q:"إمتى الكود اللي جوا if بيتنفّذ؟",o:["لما الشرط يطلع صح","لما الشرط يطلع غلط","دايمًا"],a:0,w:"if بتنفّذ الشغل بس لو الشرط اتحقق."},
+{n:6,q:"else بتشتغل إمتى؟",o:["لما شرط if يطلع غلط","دايمًا","لما شرط if يطلع صح"],a:0,w:"else = وإلا: الخطة البديلة لما الشرط يفشل."},
+{n:7,q:"لو الكود: if (n >= 500) A; else if (n >= 300) B; else C; وكان n = 420، إيه اللي بيتنفّذ؟",o:["A","B","C"],a:1,w:"420 مش >= 500، لكنها >= 300، فالشرط التاني هو أول شرط صح."},
+{n:8,q:"لو n = 600 في نفس الكود، إيه اللي بيتنفّذ؟",o:["A بس","A و B","C"],a:0,w:"الكمبيوتر بيقف عند أول شرط صح، فبس A."},
+{n:9,q:"إمتى (A && B) تبقى true؟",o:["لما واحد على الأقل true","لما الاتنين true","لما الاتنين false"],a:1,w:"&& معناها «و»: الاتنين لازم يتحققوا."},
+{n:9,q:"إمتى (A || B) تبقى true؟",o:["لما الاتنين true بس","لما واحد على الأقل true","لما الاتنين false"],a:1,w:"|| معناها «أو»: كفاية واحد."},
+{n:10,q:"for (let i = 0; i < 4; i++) هتلف كام مرة؟",o:["3","4","5"],a:1,w:"i بتاخد 0 و1 و2 و3، يعني 4 لفّات."},
+{n:10,q:"i++ معناها إيه؟",o:["i = i + 1","i = i - 1","i = 0"],a:0,w:"i++ اختصار لزيادة واحد كل لفّة."},
+{n:10,q:"لو نسيت i++ جوا الحلقة، بيحصل إيه؟",o:["الحلقة بتلف مرة واحدة","الحلقة مبتخلصش (لوب لا نهائي)","بيطلع خطأ فوري"],a:1,w:"الشرط بيفضل صح للأبد، فالحلقة مبتقفش."},
+{n:12,q:"كلمة return بتعمل إيه؟",o:["بتطبع الناتج","بترجّع الناتج لمكان ما اتنادت الدالة","بتمسح الدالة"],a:1,w:"return بتسلّم النتيجة لمن نادى الدالة."},
+{n:12,q:"function double(x){ return x * 2; } — double(7) بتساوي؟",o:["7","14","72"],a:1,w:"7 * 2 = 14."},
+{n:13,q:"Math.round(10.6) بتدّي؟",o:["10","11","10.6"],a:1,w:"round بتقرّب لأقرب رقم صحيح."},
+{n:13,q:"Math.floor(10.9) بتدّي؟",o:["11","10","10.9"],a:1,w:"floor بتنزل لتحت دايمًا وتشيل الكسر."},
+{n:13,q:"Math.random() بترجّع رقم بين؟",o:["0 و 1","1 و 10","0 و 100"],a:0,w:"رقم عشوائي من 0 لأقل من 1، ولو عايز مدى أكبر بتضربه."},
+{n:14,q:"Math.max(3, 9, 4) بتدّي؟",o:["3","9","4"],a:1,w:"max بترجّع أكبر رقم."},
+{n:15,q:"typeof \"500\" بتطلع إيه؟",o:["number","string","boolean"],a:1,w:"أي حاجة بين تنصيص هي string حتى لو شبه الرقم."},
+{n:15,q:"Number(\"10\") + 5 بتساوي؟",o:["15","\"105\"","10"],a:0,w:"Number بتحوّل النص لرقم، فبيتجمع عادي."},
+{n:15,q:"\"3\" + 50 بتطلع إيه؟",o:["53","\"350\"","خطأ"],a:1,w:"نص + رقم = لزق نصوص، فالنتيجة \"350\" مش 53."},
+{n:16,q:"أول عنصر في المصفوفة رقمه كام؟",o:["1","0","-1"],a:1,w:"العدّ في البرمجة بيبدأ من صفر."},
+{n:16,q:"let list = [5, 8, 2]; list[2] بتساوي؟",o:["8","2","5"],a:1,w:"المكان 0 = 5، 1 = 8، 2 = 2."},
+{n:16,q:"list.length بتقولك إيه؟",o:["آخر قيمة","عدد العناصر","أول قيمة"],a:1,w:"length = عدد العناصر في المصفوفة."},
+{n:17,q:"1 === \"1\" نتيجتها؟",o:["true","false"],a:1,w:"القيمة شبه بعض لكن النوع مختلف (رقم ونص)، و=== بتقارن النوع كمان."},
+{n:18,q:"أنهي وسم بيعمل أكبر عنوان؟",o:["<p>","<h1>","<li>"],a:1,w:"h1 أكبر عنوان، وبعده h2 و h3…"},
+{n:18,q:"قائمة مرقّمة بأرقام بنعملها بـ؟",o:["<ul>","<ol>","<br>"],a:1,w:"ol = ordered list (مرقّمة)، و ul بنقط."},
+{n:18,q:"خاصية alt في الصورة وظيفتها؟",o:["تحدد مسار الصورة","وصف الصورة لو مش ظهرت","تحدد حجم الصورة"],a:1,w:"alt وصف بديل، مهم لقارئ الشاشة ولو الصورة مش حمّلت."},
+{n:19,q:"لون خلفية العنصر بنغيّره بـ؟",o:["color","background-color","font-size"],a:1,w:"background-color للخلفية، و color للكلام."},
+{n:19,q:"كلاس اسمه price بنكتبه في CSS إزاي؟",o:[".price { }","#price { }","price { }"],a:0,w:"النقطة للكلاس، والهاش للـ id."},
+{n:21,q:"متغير اتعمل جوا if، ينفع نستخدمه برّا if؟",o:["آه دايمًا","لأ، هيطلع خطأ","بس لو كان رقم"],a:1,w:"النطاق: المتغير بيعيش جوا { } اللي اتعمل فيها بس."},
+{n:21,q:"الـ if اللي جوا if بتتفحص إمتى؟",o:["دايمًا","بس لو الـ if الخارجية اتحققت","بس لو الخارجية غلط"],a:1,w:"متداخلة: الداخلية مبتوصلش أصلاً لو الخارجية فشلت."},
+{n:22,q:"num += 3 معناها إيه؟",o:["num = 3","num = num + 3","num = num * 3"],a:1,w:"+= زيادة: بتضيف على القيمة الحالية."},
+{n:22,q:"في for (let i = 0; i < 3; i++) جوا الحلقة، i == 2 في أنهي لفّة؟",o:["التانية","التالتة","الأولى"],a:1,w:"i بيبدأ من 0: 0 أولى، 1 تانية، 2 تالتة."}
+];
+
 /* ===== build page ===== */
 const toc=$('#toc'),box=$('#lessons');
 LESSONS.forEach(L=>{
@@ -360,6 +742,251 @@ document.querySelectorAll('.lesson').forEach(el=>io.observe(el));
 setTimeout(()=>document.querySelectorAll('.lesson').forEach(el=>el.classList.add('vis')),1500);
 addEventListener('scroll',()=>$('#topBtn').classList.toggle('show',scrollY>500));
 for(let i=0;i<14;i++){const f=document.createElement('span');f.className='float';f.textContent=['{ }','let','for','if','=>','[ ]','i++','//','==','&&'][i%10];f.style.left=(Math.random()*95)+'%';f.style.bottom='-10px';f.style.animationDelay=(Math.random()*9)+'s';f.style.fontSize=(16+Math.random()*16)+'px';$('.hero').appendChild(f)}
+
+/* ================= v2: app logic ================= */
+const buzz=(ms=12)=>{try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_STANDALONE=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:calc(var(--tabbar) + var(--sab) + 18px);transform:translateX(-50%) translateY(20px);background:#1c2745;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;z-index:120;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 12px 30px #0008';document.body.appendChild(t)}
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%)';
+  clearTimeout(t._h);t._h=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)'},2600);
+}
+
+/* ---------- drawer ---------- */
+const dlist=document.getElementById('dlist');
+const emoOf=n=>(V2[n]&&V2[n].em?V2[n].em[0]:'🏆');
+function buildDrawer(){
+  LESSONS.forEach(L=>{
+    const a=document.createElement('a');a.className='ditem';a.href='#l'+L.n;a.dataset.n=L.n;a.dataset.name=L.name;
+    a.innerHTML='<span class="n">'+L.n+'</span><span class="em">'+emoOf(L.n)+'</span><span class="tx">'+L.name+'</span><span class="tk"></span>';
+    a.addEventListener('click',()=>{closeDrawer();buzz(10)});
+    dlist.appendChild(a);
+  });
+  const a=document.createElement('a');a.className='ditem';a.href='#l23';a.dataset.n=23;a.dataset.name='الامتحان النهائي';
+  a.innerHTML='<span class="n">🏆</span><span class="em">📝</span><span class="tx">الامتحان النهائي</span><span class="tk"></span>';
+  a.addEventListener('click',()=>{closeDrawer();buzz(10)});
+  dlist.appendChild(a);
+  const t=document.createElement('a');t.className='ditem';t.href='#top';t.innerHTML='<span class="n">↑</span><span class="em">🏠</span><span class="tx">أول الصفحة</span>';
+  t.addEventListener('click',()=>{closeDrawer()});
+  dlist.appendChild(t);
+}
+function syncDrawer(){
+  const done=Object.keys(ST).filter(k=>ST[k]&&+k<=22).length;
+  const pct=Math.round(done/22*100);
+  document.getElementById('dbarFill').style.width=pct+'%';
+  document.getElementById('dprogTxt').textContent=done+' من 22 فصل خلصت ('+pct+'%)';
+  document.getElementById('chipTxt').textContent=done+'/22';
+  document.querySelectorAll('#dlist .ditem').forEach(a=>{
+    const n=+a.dataset.n;
+    if(n<=22){a.classList.toggle('done',!!ST[n]);const tk=a.querySelector('.tk');if(tk)tk.textContent=ST[n]?'✓':''}
+  });
+  const ex=document.querySelector('#dlist .ditem[data-n="23"] .tk');
+  if(ex){const b=bestExam();ex.textContent=b?Math.round(b.score/b.total*100)+'%':''}
+}
+function openDrawer(){document.body.classList.add('drawer-open');document.getElementById('dsearch').focus({preventScroll:true})}
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+document.getElementById('menuBtn').onclick=()=>{openDrawer();buzz(10)};
+document.getElementById('closeDrawer').onclick=closeDrawer;
+document.getElementById('scrim').onclick=closeDrawer;
+document.getElementById('progChip').onclick=openDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.getElementById('dsearch').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#dlist .ditem').forEach(a=>{
+    const hit=!q||(a.dataset.name||'').toLowerCase().includes(q)||String(a.dataset.n||'').includes(q);
+    a.style.display=hit?'':'none';
+  });
+});
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm('متأكد؟ هتمسح كل علامات الفصول اللي خلصتها.')){Object.keys(ST).forEach(k=>delete ST[k]);save();syncDrawer();toast('اتصفّر التقدّم')}
+};
+
+/* ---------- bottom tabs ---------- */
+document.querySelectorAll('.tab').forEach(b=>{
+  b.onclick=()=>{
+    const k=b.dataset.tab;buzz(10);
+    if(k==='toc')return openDrawer();
+    if(k==='exam'){const s=document.getElementById('l23');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(k==='install')return doInstall();
+    document.getElementById('lessons').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+});
+
+/* ---------- install / PWA ---------- */
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').hidden=false});
+function updateInstallUI(){
+  const b=document.getElementById('installBtn'),b2=document.getElementById('installBtn2');
+  if(IS_STANDALONE()){b.hidden=true;if(b2)b2.textContent='✅ التطبيق متثبت';return}
+  if(deferredPrompt){b.hidden=false}
+}
+async function doInstall(){
+  buzz(14);
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const r=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(r&&r.outcome==='accepted'){toast('تمام! التطبيق اتثبت على جهازك');document.getElementById('installBtn').hidden=true}
+    else toast('مفيش مشكلة، تقدر تثبته في أي وقت من هنا');
+    return;
+  }
+  if(IS_STANDALONE())return toast('التطبيق متثبت بالفعل ✅');
+  if(IS_IOS())return document.getElementById('iosSheet').classList.add('show');
+  toast('من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة للشاشة الرئيسية»');
+}
+document.getElementById('installBtn').onclick=doInstall;
+document.getElementById('installBtn2').onclick=doInstall;
+document.getElementById('iosClose').onclick=()=>document.getElementById('iosSheet').classList.remove('show');
+document.getElementById('iosSheet').addEventListener('click',e=>{if(e.target.id==='iosSheet')e.currentTarget.classList.remove('show')});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+
+/* ---------- ripple ---------- */
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button.btn,button.opt,.tab,.icon-btn,.chip');
+  if(!b)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height);
+  const d=document.createElement('span');d.className='ripple';
+  d.style.width=d.style.height=s+'px';
+  d.style.left=(e.clientX-r.left-s/2)+'px';d.style.top=(e.clientY-r.top-s/2)+'px';
+  b.appendChild(d);setTimeout(()=>d.remove(),600);
+},{passive:true});
+
+/* ---------- inject teaching layers ---------- */
+function injectV2(){
+  document.querySelectorAll('.lesson').forEach(s=>{
+    const n=+s.id.slice(1),v=V2[n];if(!v)return;
+    const emo=document.createElement('div');emo.className='emoji-hero';
+    emo.innerHTML='<div class="em">'+v.em.map((e,i)=>'<span style="animation-delay:'+(i*.18)+'s,'+(i*.5)+'s">'+e+'</span>').join('')+'</div><div class="cap">'+v.cap+'</div>';
+    s.insertBefore(emo,s.firstElementChild);
+    const exp=s.querySelector('.exp'),pts=s.querySelector('.pts');
+    if(v.plain&&exp){const p=document.createElement('div');p.className='plain';p.innerHTML='<h4>💡 بالبلدي كده</h4><p>'+v.plain+'</p>';exp.insertAdjacentElement('afterend',p)}
+    if(v.words&&pts){const w=document.createElement('div');w.className='words';w.innerHTML=v.words.map(([t,d])=>'<span class="word"><b>'+t+'</b>'+d+'</span>').join('');pts.insertAdjacentElement('afterend',w)}
+    if(v.real){
+      const r=document.createElement('div');r.className='real';
+      r.innerHTML='<h4>🌍 من الواقع العملي: '+v.real.t+'</h4><p>'+v.real.s+'</p><pre class="cb">'+hl(v.real.c,langOf({n:n}))+'</pre><button class="btn go">🧪 جرّب المثال ده في الصندوق</button>';
+      const after=s.querySelector('.words')||pts;
+      after.insertAdjacentElement('afterend',r);
+      r.querySelector('button').onclick=()=>{
+        const ta=s.querySelector('textarea.code');if(!ta)return;
+        ta.value=v.real.c;ta.dispatchEvent(new Event('input'));
+        const run=s.querySelector('.run');if(run)run.click();
+        buzz(18);ta.scrollIntoView({block:'center',behavior:'smooth'});
+      };
+    }
+    if(v.warn){
+      const w=document.createElement('div');w.className='warnbox';
+      w.innerHTML='<span>⚠️</span><span><b>غلطة شائعة:</b> '+v.warn+'</span>';
+      const after=s.querySelector('.real')||s.querySelector('.words')||pts;
+      after.insertAdjacentElement('afterend',w);
+    }
+    const cb=s.querySelector('.chk input');
+    if(cb)cb.addEventListener('change',()=>{syncDrawer();buzz(14)});
+  });
+}
+
+/* ---------- final exam ---------- */
+const EXAM_BEST='qureoExamBest';
+function bestExam(){try{return JSON.parse(localStorage.getItem(EXAM_BEST)||'null')}catch(e){return null}}
+function saveBest(score,total){
+  const b=bestExam();
+  if(!b||score/total>b.score/b.total){localStorage.setItem(EXAM_BEST,JSON.stringify({score,total,at:Date.now()}));return true}
+  return false;
+}
+const examState={qs:[],i:0,score:0,wrong:[],shuffle:false,on:false};
+function buildExam(){
+  const host=document.getElementById('lessons');
+  const sec=document.createElement('section');sec.className='lesson exam vis';sec.id='l23';
+  const b=bestExam();
+  sec.innerHTML='<div class="exhero"><div class="big">🏆📝🎯</div>'+
+    '<h2>الاختبار النهائي: كل الدروس</h2>'+
+    '<p>'+EXAM.length+' سؤال على الـ 22 فصل. كل سؤال بيقولك هو من أنهي فصل، ولو غلطت هتشوف الشرح الصح وتقدر ترجع للفصل على طول.</p>'+
+    '<div class="exmeta"><span><b>'+EXAM.length+'</b> سؤال</span><span><b>22</b> فصل</span><span>أحسن نتيجة: <b>'+(b?Math.round(b.score/b.total*100)+'%':'—')+'</b></span></div>'+
+    '<div class="exrow"><button class="btn go" id="exStart">▶ ابدأ الاختبار</button><button class="btn alt" id="exShuffle">🔀 خلط الأسئلة: مقفول</button></div></div>'+
+    '<div id="exStage" style="margin-top:16px"></div>';
+  host.appendChild(sec);
+  const st=document.getElementById('exStage');
+  document.getElementById('exStart').onclick=()=>{examState.shuffle=false;startExam()};
+  document.getElementById('exShuffle').onclick=e=>{
+    examState.shuffle=!examState.shuffle;
+    e.currentTarget.textContent='🔀 خلط الأسئلة: '+(examState.shuffle?'مفتوح':'مقفول');
+    buzz(10);
+  };
+}
+function startExam(){
+  examState.qs=EXAM.slice();
+  if(examState.shuffle)for(let i=examState.qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[examState.qs[i],examState.qs[j]]=[examState.qs[j],examState.qs[i]]}
+  examState.i=0;examState.score=0;examState.wrong=[];examState.on=true;
+  renderQ();
+}
+function renderQ(){
+  const st=document.getElementById('exStage');
+  if(examState.i>=examState.qs.length)return renderResult();
+  const q=examState.qs[examState.i],L=LESSONS.find(x=>x.n===q.n)||{name:'فصل '+q.n};
+  st.innerHTML='<div class="panel q">'+
+    '<div class="exbar"><i style="width:'+(examState.i/examState.qs.length*100)+'%"></i></div>'+
+    '<div class="exfoot" style="margin:0 0 8px"><span>سؤال <b style="color:#fff">'+(examState.i+1)+'</b> من '+examState.qs.length+'</span><span>✅ '+examState.score+' صح</span></div>'+
+    '<div class="exq"><span class="lbl">فصل '+q.n+' • '+L.name+'</span><br>'+q.q+'</div>'+
+    '<div class="exopts">'+q.o.map((o,i)=>'<button class="opt'+(/[<>{}=;]/.test(o)?' mono':'')+'" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>'+
+    '<div class="why" id="exWhy">'+q.w+'</div>'+
+    '<div class="exfoot"><span>اختار إجابة واحدة</span><button class="btn go" id="exNext" style="display:none">السؤال اللي بعده →</button></div>'+
+    '</div>';
+  const opts=st.querySelectorAll('.opt');
+  opts.forEach(b=>b.onclick=()=>{
+    if(st.dataset.done)return;
+    st.dataset.done='1';
+    const pick=+b.dataset.i;
+    opts.forEach((x,i)=>{if(i===q.a)x.classList.add('right');else if(i===pick)x.classList.add('wrong')});
+    document.getElementById('exWhy').style.display='block';
+    if(pick===q.a){examState.score++;buzz(14);confetti()}
+    else{examState.wrong.push({n:q.n,q:q.q,a:q.o[q.a]});buzz([20,40,20])}
+    document.getElementById('exNext').style.display='';
+    document.getElementById('exNext').onclick=()=>{st.dataset.done='';examState.i++;renderQ()};
+  });
+}
+function renderResult(){
+  const st=document.getElementById('exStage');
+  const total=examState.qs.length,score=examState.score,pct=Math.round(score/total*100);
+  const isBest=saveBest(score,total);
+  let msg=pct>=90?'ممتاز! انت فهمت الكورس كله 🎉':pct>=75?'حلو جدًا! باقي حاجات صغيرة بس 💪':pct>=50?'تمام، نص الطريق. راجع الفصول اللي غلطت فيها 📚':'متقلقش، ده أول امتحان. راجع الفصول تحت وأعد الاختبار 🔁';
+  const wrong=examState.wrong;
+  st.innerHTML='<div class="panel"><div class="score">'+
+    '<div class="ring" style="background:conic-gradient(var(--good) '+(pct*3.6)+'deg,#0006 0deg)"><span>'+score+'/'+total+'<small>'+pct+'%</small></span></div>'+
+    '<div style="font-weight:700;font-size:17px">'+msg+'</div>'+(isBest?'<div style="color:var(--warn);font-size:13px">🏅 أحسن نتيجة ليك لحد دلوقتي</div>':'')+'</div>'+
+    (wrong.length?'<div style="margin-top:14px;font-weight:700">اللي محتاج مراجعة ('+wrong.length+')</div><div class="exlist">'+
+      wrong.map(w=>'<div class="exitem"><span class="cn">فصل '+w.n+'</span><span class="qt">'+esc(w.q)+'<br><b style="color:var(--good)">الإجابة: '+esc(w.a)+'</b></span><a href="#l'+w.n+'">راجع ↑</a></div>').join('')+'</div>':'<div style="margin-top:14px;color:var(--good);font-weight:700">مفيش غلطات. كامل العدد! 🏆</div>')+
+    '<div class="exrow"><button class="btn go" id="exAgain">🔁 أعد الاختبار</button><a class="btn alt" href="#l1" style="text-decoration:none">📚 ارجع للفصول</a></div></div>';
+  document.getElementById('exAgain').onclick=startExam;
+  syncDrawer();
+  buzz([20,40,20]);
+}
+
+/* ---------- active chapter tracking ---------- */
+function setActive(n){
+  document.querySelectorAll('#dlist .ditem').forEach(a=>a.classList.toggle('active',+a.dataset.n===n));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab==='exam'?n===23:false));
+}
+if('IntersectionObserver' in window){
+  const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(+e.target.id.slice(1))})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.lesson').forEach(s=>navObs.observe(s));
+}
+
+/* ---------- boot ---------- */
+injectV2();
+buildDrawer();
+buildExam();
+syncDrawer();
+updateInstallUI();
+const tocEl=document.getElementById('toc');
+if(tocEl&&!tocEl.querySelector('a[href="#l23"]')){
+  const a=document.createElement('a');a.href='#l23';a.className='new';a.innerHTML='<span class="n">🏆</span>الامتحان النهائي';
+  tocEl.appendChild(a);
+}
+document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>buzz(8)));
+
 </script>
 </body>
 </html>

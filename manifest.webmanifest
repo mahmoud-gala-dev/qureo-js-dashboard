@@ -1,0 +1,25 @@
+{
+  "name": "Qureo — جافاسكريبت من الصفر",
+  "short_name": "Qureo JS",
+  "id": "/qureo-js-dashboard/",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f1a",
+  "theme_color": "#7c5cff",
+  "description": "كورس جافاسكريبت تفاعلي بالعربي: 22 فصل + امتحان نهائي، أمثلة من الواقع العملي، وصندوق تجربة يشتغل من غير نت.",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "ابدأ من الفصل الأول", "url": "./#l1"},
+    {"name": "الامتحان النهائي", "url": "./#l23"}
+  ]
+}
