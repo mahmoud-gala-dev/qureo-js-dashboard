@@ -139,6 +139,12 @@ footer{text-align:center;color:var(--mut);padding:30px 16px;border-top:1px solid
 /* ================= v2: app shell, mobile, teaching layers ================= */
 :root{--appbar:56px;--tabbar:62px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 html{-webkit-text-size-adjust:100%}
+:root{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:#2b3a5e transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0e18}
+::-webkit-scrollbar-thumb{background:#2b3a5e;border-radius:9px;border:2px solid #0a0e18}
+::-webkit-scrollbar-thumb:hover{background:#3a4d7a}
 body{padding-top:calc(var(--appbar) + var(--sat));padding-bottom:calc(26px + var(--sab))}
 @media(max-width:900px){body{padding-bottom:calc(var(--tabbar) + var(--sab) + 22px)}}
 #bar{top:calc(var(--appbar) + var(--sat));z-index:61}
@@ -785,8 +791,9 @@ function syncDrawer(){
   const ex=document.querySelector('#dlist .ditem[data-n="23"] .tk');
   if(ex){const b=bestExam();ex.textContent=b?Math.round(b.score/b.total*100)+'%':''}
 }
-function openDrawer(){document.body.classList.add('drawer-open');document.getElementById('dsearch').focus({preventScroll:true})}
-function closeDrawer(){document.body.classList.remove('drawer-open')}
+const drawerEl=document.getElementById('drawer');
+function openDrawer(){drawerEl.removeAttribute('inert');document.body.classList.add('drawer-open');document.getElementById('dsearch').focus({preventScroll:true})}
+function closeDrawer(){document.body.classList.remove('drawer-open');drawerEl.setAttribute('inert','')}
 document.getElementById('menuBtn').onclick=()=>{openDrawer();buzz(10)};
 document.getElementById('closeDrawer').onclick=closeDrawer;
 document.getElementById('scrim').onclick=closeDrawer;
@@ -977,6 +984,7 @@ if('IntersectionObserver' in window){
 /* ---------- boot ---------- */
 injectV2();
 buildDrawer();
+drawerEl.setAttribute('inert','');
 buildExam();
 syncDrawer();
 updateInstallUI();
